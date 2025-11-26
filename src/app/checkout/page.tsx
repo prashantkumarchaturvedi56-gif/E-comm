@@ -30,7 +30,7 @@ export default function CheckoutPage() {
     router.push('/');
   };
 
-  if (cartItems.length === 0) {
+  if (cartCount === 0) {
     return (
       <MainLayout>
         <div className="container mx-auto px-4 py-8 text-center">
@@ -158,7 +158,7 @@ export default function CheckoutPage() {
                     {discount > 0 && (
                       <div className="flex justify-between text-green-600">
                         <span>Discount</span>
-                        <span>- ₹{(cartTotal * discount).toLocaleString('en-IN')}</span>
+                        <span>- ₹{(cartTotal - discountedTotal).toLocaleString('en-IN')}</span>
                       </div>
                     )}
                     <div className="flex justify-between">

@@ -98,8 +98,8 @@ export function CartView() {
         </div>
         {discount > 0 && (
             <div className="flex justify-between text-base text-green-600">
-                <p>Discount ({discount * 100}%)</p>
-                <p>- ₹{(cartTotal * discount).toLocaleString('en-IN')}</p>
+                <p>Discount</p>
+                <p>- ₹{(cartTotal - discountedTotal).toLocaleString('en-IN')}</p>
             </div>
         )}
         <div className="flex justify-between text-lg font-semibold">

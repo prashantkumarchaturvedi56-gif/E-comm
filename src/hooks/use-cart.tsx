@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { createContext, useState, useContext, useCallback } from 'react';
+import React, { createContext, useState, useContext, useCallback, useMemo } from 'react';
 import type { CartItem, Product } from '@/lib/types';
 import { useToast } from './use-toast';
 
@@ -93,9 +93,9 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [toast]);
 
-  const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
-  const cartTotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
-  const discountedTotal = cartTotal * (1 - discount);
+  const cartCount = useMemo(() => cartItems.reduce((count, item) => count + item.quantity, 0), [cartItems]);
+  const cartTotal = useMemo(() => cartItems.reduce((total, item) => total + item.price * item.quantity, 0), [cartItems]);
+  const discountedTotal = useMemo(() => cartTotal * (1 - discount), [cartTotal, discount]);
 
   return (
     <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, updateQuantity, clearCart, cartCount, cartTotal, discountedTotal, applyCoupon, discount, couponCode }}>
