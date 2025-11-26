@@ -3,7 +3,7 @@
 "use client";
 
 import Link from "next/link";
-import { Search, ShoppingCart, User, Menu, Bot, X, LogOut, Package, CircleUser } from "lucide-react";
+import { Search, ShoppingCart, User, Menu, Bot, X, LogOut, Package, CircleUser, Tv2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -11,7 +11,7 @@ import { LanguageSwitcher } from "@/components/common/language-switcher";
 import { VoiceSearch } from "@/components/common/voice-search";
 import { useLanguage } from "@/hooks/use-language";
 import { useCart } from "@/hooks/use-cart";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Popover, PopoverContent, PopoverTrigger, PopoverAnchor } from "@/components/ui/popover";
@@ -19,6 +19,16 @@ import { products } from "@/lib/products";
 import type { Product } from "@/lib/types";
 import Image from "next/image";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu";
+import { cn } from "@/lib/utils";
 
 export function Header() {
   const { t } = useLanguage();
@@ -28,6 +38,22 @@ export function Header() {
   const [searchQuery, setSearchQuery] = useState("");
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+  
+  const categories = useMemo(() => {
+    const categoryMap: { [key: string]: number } = {};
+    products.forEach(product => {
+      if (categoryMap[product.category]) {
+        categoryMap[product.category]++;
+      } else {
+        categoryMap[product.category] = 1;
+      }
+    });
+    return Object.keys(categoryMap).map(category => ({
+      name: category,
+      count: categoryMap[category],
+      href: `/products?category=${encodeURIComponent(category)}`
+    }));
+  }, []);
 
   useEffect(() => {
     if (searchQuery.trim().length > 1) {
@@ -48,7 +74,6 @@ export function Header() {
 
   const navLinks = [
     { href: "/", label: t('navHome') },
-    { href: "/products", label: t('navProducts') },
     { href: "/about", label: t('navAbout') },
     { href: "/contact", label: t('navContact') },
   ];
@@ -115,17 +140,58 @@ export function Header() {
   );
 
   const desktopNav = (
-    <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-      {navLinks.map(link => (
-        <Link
-          key={link.href}
-          href={link.href}
-          className="text-foreground/60 transition-colors hover:text-foreground"
-        >
-          {link.label}
-        </Link>
-      ))}
-    </nav>
+    <NavigationMenu>
+      <NavigationMenuList>
+        <NavigationMenuItem>
+          <Link href="/" legacyBehavior passHref>
+            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+              {t('navHome')}
+            </NavigationMenuLink>
+          </Link>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <NavigationMenuTrigger>{t('navProducts')}</NavigationMenuTrigger>
+          <NavigationMenuContent>
+            <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+              <li className="row-span-3">
+                <NavigationMenuLink asChild>
+                  <a
+                    className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
+                    href="/products"
+                  >
+                    <Tv2 className="h-6 w-6" />
+                    <div className="mb-2 mt-4 text-lg font-medium">
+                      All Products
+                    </div>
+                    <p className="text-sm leading-tight text-muted-foreground">
+                      Browse our extensive collection of cutting-edge electronics.
+                    </p>
+                  </a>
+                </NavigationMenuLink>
+              </li>
+              {categories.map((category) => (
+                 <ListItem
+                    key={category.name}
+                    href={category.href}
+                    title={category.name}
+                  >
+                    {category.count} items
+                 </ListItem>
+              ))}
+            </ul>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+        {navLinks.slice(1).map(link => (
+          <NavigationMenuItem key={link.href}>
+            <Link href={link.href} legacyBehavior passHref>
+              <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                {link.label}
+              </NavigationMenuLink>
+            </Link>
+          </NavigationMenuItem>
+        ))}
+      </NavigationMenuList>
+    </NavigationMenu>
   );
 
   const mobileNav = (
@@ -148,6 +214,7 @@ export function Header() {
                 </Button>
             </div>
             <nav className="flex flex-col gap-4 text-lg font-medium mt-8">
+              <Link href="/products" className="text-foreground/80 transition-colors hover:text-foreground" onClick={closeSheet}>{t('navProducts')}</Link>
               {navLinks.map(link => (
                 <Link
                   key={link.href}
@@ -240,3 +307,29 @@ export function Header() {
     </header>
   );
 }
+
+const ListItem = React.forwardRef<
+  React.ElementRef<"a">,
+  React.ComponentPropsWithoutRef<"a">
+>(({ className, title, children, ...props }, ref) => {
+  return (
+    <li>
+      <NavigationMenuLink asChild>
+        <a
+          ref={ref}
+          className={cn(
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            className
+          )}
+          {...props}
+        >
+          <div className="text-sm font-medium leading-none">{title}</div>
+          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+            {children}
+          </p>
+        </a>
+      </NavigationMenuLink>
+    </li>
+  )
+})
+ListItem.displayName = "ListItem"

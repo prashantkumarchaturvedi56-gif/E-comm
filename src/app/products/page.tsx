@@ -20,7 +20,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Search } from "lucide-react";
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import type { Product } from '@/lib/types';
 import { useSearchParams } from 'next/navigation';
 
@@ -28,6 +28,7 @@ export default function ProductsPage() {
   const searchParams = useSearchParams();
   const page = Number(searchParams.get('page') || '1');
   const itemsPerPage = 8;
+  const categoryFromUrl = searchParams.get('category');
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
@@ -37,6 +38,11 @@ export default function ProductsPage() {
   const categories = useMemo(() => [...new Set(products.map((p) => p.category))], []);
   const colors = useMemo(() => [...new Set(products.flatMap(p => p.colors || []))], []);
 
+  useEffect(() => {
+    if (categoryFromUrl) {
+      setSelectedCategories([categoryFromUrl]);
+    }
+  }, [categoryFromUrl]);
 
   const handleCategoryChange = (category: string) => {
     setSelectedCategories((prev) =>
