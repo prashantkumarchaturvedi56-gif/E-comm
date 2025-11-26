@@ -108,7 +108,9 @@ export function CartView() {
         </div>
         <div className="flex justify-end gap-2">
             <Button variant="outline" onClick={clearCart}>Clear Cart</Button>
-            <Button size="lg">{t('checkout')}</Button>
+            <Button size="lg" asChild>
+              <Link href="/checkout">{t('checkout')}</Link>
+            </Button>
         </div>
     </CardFooter>
     </>
