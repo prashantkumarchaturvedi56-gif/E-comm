@@ -2,10 +2,14 @@ import { MainLayout } from '@/components/layout/main-layout';
 import { products } from '@/lib/products';
 import { ProductCard } from '@/components/products/product-card';
 import type { Product } from '@/lib/types';
+import { PromoVideo } from '@/components/common/promo-video';
 
 export default function Home() {
   return (
     <MainLayout>
+      <div className="w-full">
+        <PromoVideo />
+      </div>
       <div className="container mx-auto px-4 py-8">
         <header className="mb-8 text-center">
           <h1 className="text-4xl font-bold font-headline tracking-tight">
