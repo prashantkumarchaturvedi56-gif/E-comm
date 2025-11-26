@@ -11,7 +11,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { getGadgetRecommendations } from '@/ai/flows/ai-powered-recommendations';
 import { ProductComparison } from '@/components/products/product-comparison';
 import type { Product } from '@/lib/types';
-import { Suspense, useState, useMemo } from 'react';
+import { Suspense, useState, useMemo, use } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
@@ -60,8 +60,9 @@ function ComparisonFallback() {
 }
 
 function ProductPageContent({ params }: { params: { id: string } }) {
+  const { id } = params;
   const { t } = useLanguage();
-  const product = useMemo(() => products.find((p) => p.id === params.id), [params.id]);
+  const product = useMemo(() => products.find((p) => p.id === id), [id]);
   const [selectedColor, setSelectedColor] = useState<string | undefined>(product?.colors?.[0]);
 
   if (!product) {
@@ -176,6 +177,7 @@ function ProductPageContent({ params }: { params: { id: string } }) {
 }
 
 
-export default function ProductDetailPage({ params }: { params: { id: string } }) {
-  return <ProductPageContent params={params} />;
+export default function ProductDetailPage({ params }: { params: { id: string } | Promise<{ id: string }> }) {
+  const resolvedParams = use(Promise.resolve(params));
+  return <ProductPageContent params={resolvedParams} />;
 }
