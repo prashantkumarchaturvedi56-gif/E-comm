@@ -1,3 +1,13 @@
+
+export interface Review {
+  id: number;
+  author: string;
+  rating: number;
+  title: string;
+  comment: string;
+  date: string;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -7,6 +17,10 @@ export interface Product {
   image: string;
   specifications: { [key: string]: string };
   colors?: string[];
+  warranty?: string;
+  guarantee?: string;
+  origin?: string;
+  reviews?: Review[];
 }
 
 export interface CartItem extends Product {

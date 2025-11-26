@@ -16,6 +16,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { useLanguage } from '@/hooks/use-language';
+import { ShieldCheck, CalendarClock, Globe, Package } from 'lucide-react';
+import { ProductReviews } from '@/components/products/product-reviews';
 
 async function ComparisonSection({ product }: { product: Product }) {
   let similarProduct: Product | undefined;
@@ -116,6 +118,32 @@ function ProductPageContent({ params }: { params: { id: string } }) {
             <AddToCartButton product={{...product, selectedColor: selectedColor}} />
 
             <Card>
+              <CardContent className="p-6 grid grid-cols-2 gap-4">
+                  {product.warranty && <div className="flex items-start gap-3">
+                      <CalendarClock className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
+                      <div>
+                          <p className="font-semibold">Warranty</p>
+                          <p className="text-sm text-muted-foreground">{product.warranty}</p>
+                      </div>
+                  </div>}
+                   {product.guarantee && <div className="flex items-start gap-3">
+                      <ShieldCheck className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
+                      <div>
+                          <p className="font-semibold">Guarantee</p>
+                          <p className="text-sm text-muted-foreground">{product.guarantee}</p>
+                      </div>
+                  </div>}
+                   {product.origin && <div className="flex items-start gap-3">
+                      <Globe className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
+                      <div>
+                          <p className="font-semibold">Origin</p>
+                          <p className="text-sm text-muted-foreground">{product.origin}</p>
+                      </div>
+                  </div>}
+              </CardContent>
+            </Card>
+
+            <Card>
               <CardHeader>
                 <CardTitle>Specifications</CardTitle>
               </CardHeader>
@@ -132,6 +160,8 @@ function ProductPageContent({ params }: { params: { id: string } }) {
             </Card>
           </div>
         </div>
+
+        <ProductReviews reviews={product.reviews} />
 
         <Suspense fallback={<ComparisonFallback />}>
             <ComparisonSection product={product} />

@@ -17,7 +17,14 @@ export const products: Product[] = [
       'Range': '5 km',
       'Weight': '570g'
     },
-    colors: ['Black', 'White']
+    colors: ['Black', 'White'],
+    warranty: '1 Year Manufacturer Warranty',
+    guarantee: '30-Day Money Back Guarantee',
+    origin: 'Made in Germany',
+    reviews: [
+      { id: 1, author: 'Rajesh K.', rating: 5, title: 'Best drone for the price!', comment: "Incredible stability and video quality. The obstacle avoidance works like a charm. Highly recommended for beginners and pros alike.", date: '2023-08-15' },
+      { id: 2, author: 'Priya S.', rating: 4, title: 'Great but battery could be better', comment: "Love this drone, it's very easy to fly. My only complaint is that I wish the battery lasted a bit longer than 30 minutes.", date: '2023-08-10' },
+    ]
   },
   {
     id: 'smartwatch-v2',
@@ -32,7 +39,13 @@ export const products: Product[] = [
       'Water Resistance': '5 ATM',
       'Sensors': 'Heart Rate, SpO2, GPS'
     },
-    colors: ['Midnight Gray', 'Rose Gold', 'Silver']
+    colors: ['Midnight Gray', 'Rose Gold', 'Silver'],
+    warranty: '2 Year Warranty',
+    guarantee: '60-Day Satisfaction Guarantee',
+    origin: 'Designed in California',
+    reviews: [
+      { id: 1, author: 'Amit P.', rating: 5, title: 'Finally a stylish smartwatch', comment: "Looks great, works perfectly. The battery life is insane, I only charge it every two weeks. Tracks my workouts accurately.", date: '2023-09-01' },
+    ]
   },
   {
     id: 'vr-pro',
@@ -47,7 +60,14 @@ export const products: Product[] = [
       'Field of View': '110 degrees',
       'Tracking': 'Inside-out'
     },
-    colors: ['Obsidian Black']
+    colors: ['Obsidian Black'],
+    warranty: '1 Year Limited Warranty',
+    guarantee: '14-Day Return Policy',
+    origin: 'Made in Taiwan',
+    reviews: [
+      { id: 1, author: 'GamerGod69', rating: 5, title: 'Mind-blowing VR', comment: "The clarity is next level. No screen door effect at all. Comfortable for long sessions. This is the future of gaming.", date: '2023-07-20' },
+      { id: 2, author: 'CasualVR', rating: 4, title: 'Awesome but needs more games', comment: "The hardware is fantastic, but I'm waiting for more exclusive titles to really make it shine.", date: '2023-07-25' },
+    ]
   },
   {
     id: 'earbuds-air',
@@ -62,7 +82,14 @@ export const products: Product[] = [
       'Connectivity': 'Bluetooth 5.2',
       'Drivers': '10mm Dynamic'
     },
-    colors: ['White', 'Black', 'Blue']
+    colors: ['White', 'Black', 'Blue'],
+    warranty: '1 Year Warranty',
+    guarantee: '30-Day Money Back Guarantee',
+    origin: 'Made in Vietnam',
+    reviews: [
+        { id: 1, author: 'MusicLover', rating: 5, title: 'Sounds amazing!', comment: 'The noise cancellation is top-notch. I can finally enjoy my music in peace on my commute. The fit is also very comfortable.', date: '2023-09-05' },
+        { id: 2, author: 'Commuter', rating: 4, title: 'Good sound, average mic', comment: 'Great for listening to music, but my friends say the microphone is just okay for calls.', date: '2023-09-02' }
+    ]
   },
   {
     id: 'console-z',
@@ -76,7 +103,11 @@ export const products: Product[] = [
       'GPU': 'RDNA 3 Graphics',
       'Storage': '1TB NVMe SSD',
       'Output': 'Up to 8K 60fps'
-    }
+    },
+    warranty: '1 Year Manufacturer Warranty',
+    guarantee: '14-Day Return Policy',
+    origin: 'Made in Japan',
+    reviews: []
   },
   {
     id: 'speaker-go',
@@ -91,7 +122,13 @@ export const products: Product[] = [
       'Waterproof': 'IPX7',
       'Connectivity': 'Bluetooth 5.0'
     },
-    colors: ['Red', 'Blue', 'Black']
+    colors: ['Red', 'Blue', 'Black'],
+    warranty: '2 Year Warranty',
+    guarantee: '30-Day Money Back Guarantee',
+    origin: 'Made in China',
+    reviews: [
+        { id: 1, author: 'BeachBum', rating: 5, title: 'Perfect for the outdoors', comment: 'Loud, clear, and survived a splash in the pool. The battery lasts all day. What more could you ask for?', date: '2023-06-15' }
+    ]
   },
   {
     id: 'laptop-pro',
@@ -106,7 +143,14 @@ export const products: Product[] = [
       'Storage': '1TB NVMe SSD',
       'Display': '14" 2.8K OLED'
     },
-    colors: ['Space Gray']
+    colors: ['Space Gray'],
+    warranty: '1 Year International Warranty',
+    guarantee: '14-Day Return Policy',
+    origin: 'Made in China',
+    reviews: [
+        { id: 1, author: 'DeveloperDen', rating: 5, title: 'Absolute beast', comment: 'Compiles code in a flash, the screen is gorgeous, and it\'s so light. My new favorite laptop for work and travel.', date: '2023-08-20' },
+        { id: 2, author: 'DesignerDiva', rating: 5, title: 'Color accuracy is insane', comment: 'The OLED screen is a game changer for my design work. Finally, what I see is what I get.', date: '2023-08-22' }
+    ]
   },
   {
     id: 'phone-galaxy',
@@ -121,7 +165,13 @@ export const products: Product[] = [
       'Processor': 'Snapdragon 9 Gen 2',
       'Battery': '5000mAh'
     },
-    colors: ['Phantom Black', 'Cream', 'Green', 'Lavender']
+    colors: ['Phantom Black', 'Cream', 'Green', 'Lavender'],
+    warranty: '1 Year Manufacturer Warranty',
+    guarantee: '14-Day Return Policy',
+    origin: 'Made in South Korea',
+    reviews: [
+        { id: 1, author: 'PhotoFanatic', rating: 5, title: 'The camera is just... wow', comment: 'The 200MP camera is not a gimmick. The level of detail is incredible. The zoom is also amazing for a phone.', date: '2023-09-10' }
+    ]
   },
   {
     id: 'camera-r7',
@@ -135,7 +185,11 @@ export const products: Product[] = [
       'Video': '8K RAW',
       'Autofocus': 'Dual Pixel CMOS AF II',
       'Stabilization': '5-axis In-Body IS'
-    }
+    },
+    warranty: '2 Year Professional Warranty',
+    guarantee: 'N/A',
+    origin: 'Made in Japan',
+    reviews: []
   },
   {
     id: 'tablet-pad-air',
@@ -150,7 +204,11 @@ export const products: Product[] = [
       'Storage': '256GB',
       'Camera': '12MP Wide'
     },
-    colors: ['Space Gray', 'Starlight', 'Pink', 'Purple', 'Blue']
+    colors: ['Space Gray', 'Starlight', 'Pink', 'Purple', 'Blue'],
+    warranty: '1 Year Limited Warranty',
+    guarantee: '14-Day Return Policy',
+    origin: 'Made in China',
+    reviews: []
   },
   {
     id: 'headphones-quiet',
@@ -165,7 +223,11 @@ export const products: Product[] = [
       'Battery Life': '30 hours',
       'Connectivity': 'Bluetooth 5.3, Multipoint'
     },
-    colors: ['Black', 'Silver', 'Midnight Blue']
+    colors: ['Black', 'Silver', 'Midnight Blue'],
+    warranty: '1 Year Warranty',
+    guarantee: '30-Day Satisfaction Guarantee',
+    origin: 'Made in Malaysia',
+    reviews: []
   },
   {
     id: 'thermostat-gen4',
@@ -179,7 +241,11 @@ export const products: Product[] = [
       'Compatibility': '95% of heating and cooling systems',
       'Control': 'App, Voice Assistant',
       'Features': 'Learns schedule, remote control'
-    }
+    },
+    warranty: '3 Year Limited Warranty',
+    guarantee: '30-Day Money Back Guarantee',
+    origin: 'Assembled in USA',
+    reviews: []
   },
   {
     id: 'keyboard-mech',
@@ -193,7 +259,11 @@ export const products: Product[] = [
       'Layout': '75%',
       'Backlighting': 'Per-key RGB',
       'Connectivity': 'USB-C, Bluetooth'
-    }
+    },
+    warranty: '1 Year Warranty',
+    guarantee: 'N/A',
+    origin: 'Made in China',
+    reviews: []
   },
   {
     id: 'webcam-4k',
@@ -207,7 +277,11 @@ export const products: Product[] = [
       'Field of View': '90 degrees',
       'Focus': 'Autofocus',
       'Microphone': 'Dual omnidirectional with noise reduction'
-    }
+    },
+    warranty: '2 Year Limited Warranty',
+    guarantee: '30-Day Satisfaction Guarantee',
+    origin: 'Made in Taiwan',
+    reviews: []
   },
   {
     id: 'router-wifi6',
@@ -221,7 +295,11 @@ export const products: Product[] = [
       'Speed': 'AX6000 (Up to 6 Gbps)',
       'Coverage': 'Up to 2,500 sq ft',
       'Ports': '1x 2.5G WAN, 4x 1G LAN'
-    }
+    },
+    warranty: '2 Year Warranty',
+    guarantee: 'N/A',
+    origin: 'Made in Vietnam',
+    reviews: []
   },
   {
     id: 'projector-mini',
@@ -235,6 +313,10 @@ export const products: Product[] = [
       'Brightness': '500 ANSI Lumens',
       'Battery Life': '2.5 hours',
       'OS': 'Android TV 11'
-    }
+    },
+    warranty: '1 Year Warranty',
+    guarantee: '30-Day Money Back Guarantee',
+    origin: 'Made in China',
+    reviews: []
   }
 ];
