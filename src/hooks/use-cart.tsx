@@ -13,6 +13,10 @@ interface CartContextType {
   clearCart: () => void;
   cartCount: number;
   cartTotal: number;
+  discountedTotal: number;
+  applyCoupon: (code: string) => void;
+  discount: number;
+  couponCode: string;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -20,10 +24,11 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const { toast } = useToast();
+  const [couponCode, setCouponCode] = useState<string>('');
+  const [discount, setDiscount] = useState<number>(0);
 
   const addToCart = useCallback((product: Product, selectedColor?: string) => {
     setCartItems(prevItems => {
-      // An item is unique by its ID and its color
       const existingItem = prevItems.find(item => 
         item.id === product.id && item.selectedColor === selectedColor
       );
@@ -65,13 +70,35 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const clearCart = useCallback(() => {
     setCartItems([]);
+    setCouponCode('');
+    setDiscount(0);
   }, []);
+
+  const applyCoupon = useCallback((code: string) => {
+    if (code.toLowerCase() === 'gadezzz') {
+      setCouponCode(code);
+      setDiscount(0.5); // 50% discount
+      toast({
+        title: "Coupon Applied!",
+        description: "You've got a 50% discount!",
+      });
+    } else {
+      setCouponCode('');
+      setDiscount(0);
+      toast({
+        variant: "destructive",
+        title: "Invalid Coupon",
+        description: "The coupon code you entered is not valid.",
+      });
+    }
+  }, [toast]);
 
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
   const cartTotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
+  const discountedTotal = cartTotal * (1 - discount);
 
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, updateQuantity, clearCart, cartCount, cartTotal }}>
+    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, updateQuantity, clearCart, cartCount, cartTotal, discountedTotal, applyCoupon, discount, couponCode }}>
       {children}
     </CartContext.Provider>
   );

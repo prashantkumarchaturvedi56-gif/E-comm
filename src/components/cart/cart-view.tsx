@@ -13,7 +13,7 @@ import { Separator } from '../ui/separator';
 import { CouponForm } from './coupon-form';
 
 export function CartView() {
-  const { cartItems, removeFromCart, updateQuantity, cartTotal, clearCart } = useCart();
+  const { cartItems, removeFromCart, updateQuantity, cartTotal, discountedTotal, discount, clearCart } = useCart();
   const { t } = useLanguage();
 
   if (cartItems.length === 0) {
@@ -92,9 +92,19 @@ export function CartView() {
         <Separator />
         <CouponForm />
         <Separator />
+        <div className="flex justify-between text-base">
+            <p>Subtotal</p>
+            <p>₹{cartTotal.toLocaleString('en-IN')}</p>
+        </div>
+        {discount > 0 && (
+            <div className="flex justify-between text-base text-green-600">
+                <p>Discount ({discount * 100}%)</p>
+                <p>- ₹{(cartTotal * discount).toLocaleString('en-IN')}</p>
+            </div>
+        )}
         <div className="flex justify-between text-lg font-semibold">
             <p>{t('cartTotal')}</p>
-            <p>₹{cartTotal.toLocaleString('en-IN')}</p>
+            <p>₹{discountedTotal.toLocaleString('en-IN')}</p>
         </div>
         <div className="flex justify-end gap-2">
             <Button variant="outline" onClick={clearCart}>Clear Cart</Button>
