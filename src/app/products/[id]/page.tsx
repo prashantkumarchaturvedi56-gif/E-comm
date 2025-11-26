@@ -1,4 +1,5 @@
 
+
 'use client';
 import { MainLayout } from '@/components/layout/main-layout';
 import { products } from '@/lib/products';
@@ -8,56 +9,15 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AddToCartButton } from '@/components/products/add-to-cart-button';
 import { RecommendedProducts } from '@/components/products/recommended-products';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { getGadgetRecommendations } from '@/ai/flows/ai-powered-recommendations';
-import { ProductComparison } from '@/components/products/product-comparison';
 import type { Product } from '@/lib/types';
 import { Suspense, useState, useMemo, use } from 'react';
-import { Skeleton } from '@/components/ui/skeleton';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { useLanguage } from '@/hooks/use-language';
-import { ShieldCheck, CalendarClock, Globe, Package } from 'lucide-react';
+import { ShieldCheck, CalendarClock, Globe } from 'lucide-react';
 import { ProductReviews } from '@/components/products/product-reviews';
-
-async function ComparisonSection({ product }: { product: Product }) {
-  let similarProduct: Product | undefined;
-  try {
-    const result = await getGadgetRecommendations({ productDescription: product.description });
-    // Find the first recommended product that is not the current product
-    const similarProductName = result.recommendations.find(name => name.toLowerCase() !== product.name.toLowerCase());
-    
-    if (similarProductName) {
-      similarProduct = products.find(p => p.name.toLowerCase().includes(similarProductName.toLowerCase()));
-    }
-  } catch (error) {
-    console.error("Failed to get comparison recommendation:", error);
-  }
-
-  // Fallback if AI fails or doesn't return a different product
-  if (!similarProduct) {
-    similarProduct = products.find(p => p.category === product.category && p.id !== product.id);
-  }
-  
-  if (!similarProduct) return null;
-
-  return <ProductComparison product1={product} product2={similarProduct} />;
-}
-
-function ComparisonFallback() {
-    return (
-        <div className="mt-16 lg:mt-24">
-            <h2 className="text-3xl font-bold font-headline mb-8">Compare Products</h2>
-            <Card>
-                <CardContent className="p-6">
-                    <div className="flex flex-col gap-4">
-                        <Skeleton className="h-8 w-1/3" />
-                        <Skeleton className="h-40 w-full" />
-                    </div>
-                </CardContent>
-            </Card>
-        </div>
-    )
-}
+import { ComparisonSection } from '@/components/products/comparison-section';
+import { ComparisonFallback } from '@/components/products/comparison-section';
 
 function ProductPageContent({ params }: { params: { id: string } }) {
   const { id } = params;
