@@ -1,6 +1,5 @@
 import { MainLayout } from '@/components/layout/main-layout';
 import { products } from '@/lib/products';
-import { ProductCard } from '@/components/products/product-card';
 import type { Product } from '@/lib/types';
 import { PromoVideo } from '@/components/common/promo-video';
 import { TrendingItem } from '@/components/3d/trending-item';
@@ -40,7 +39,7 @@ export default function Home() {
         </header>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {products.map((product: Product) => (
-            <ProductCard key={product.id} product={product} />
+            <TrendingItem key={product.id} product={product} />
           ))}
         </div>
       </div>
