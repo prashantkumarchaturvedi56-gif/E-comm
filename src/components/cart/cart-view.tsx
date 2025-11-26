@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from 'next/image';
@@ -34,7 +35,7 @@ export function CartView() {
       <div className="flow-root">
         <ul role="list" className="-my-6 divide-y divide-border">
           {cartItems.map((product) => (
-            <li key={product.id} className="flex py-6">
+            <li key={product.id + (product.selectedColor || '')} className="flex py-6">
               <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-border">
                 <Image
                   src={product.image}
@@ -53,17 +54,20 @@ export function CartView() {
                     </h3>
                     <p className="ml-4">₹{(product.price * product.quantity).toLocaleString('en-IN')}</p>
                   </div>
-                  <p className="mt-1 text-sm text-muted-foreground">{product.category}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {product.category}
+                    {product.selectedColor && ` / ${product.selectedColor}`}
+                  </p>
                 </div>
                 <div className="flex flex-1 items-end justify-between text-sm">
                   <div className="flex items-center gap-2">
                     <Label htmlFor={`quantity-${product.id}`} className="sr-only">Quantity</Label>
                     <Input
-                      id={`quantity-${product.id}`}
+                      id={`quantity-${product.id}-${product.selectedColor}`}
                       type="number"
                       min="1"
                       value={product.quantity}
-                      onChange={(e) => updateQuantity(product.id, parseInt(e.target.value, 10))}
+                      onChange={(e) => updateQuantity(product.id, parseInt(e.target.value, 10), product.selectedColor)}
                       className="w-20"
                     />
                   </div>
@@ -72,7 +76,7 @@ export function CartView() {
                       type="button"
                       variant="ghost"
                       className="font-medium"
-                      onClick={() => removeFromCart(product.id)}
+                      onClick={() => removeFromCart(product.id, product.selectedColor)}
                     >
                       <X className="h-4 w-4 mr-1"/> Remove
                     </Button>

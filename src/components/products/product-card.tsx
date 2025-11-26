@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from 'next/image';
@@ -45,7 +46,7 @@ export function ProductCard({ product }: ProductCardProps) {
             className="w-full"
             onClick={(e) => {
               e.stopPropagation();
-              addToCart(product);
+              addToCart(product, product.colors ? product.colors[0] : undefined);
             }}
           >
             {t('addToCart')}

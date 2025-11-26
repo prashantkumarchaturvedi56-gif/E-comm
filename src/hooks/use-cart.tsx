@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { createContext, useState, useContext, useCallback } from 'react';
@@ -6,9 +7,9 @@ import { useToast } from './use-toast';
 
 interface CartContextType {
   cartItems: CartItem[];
-  addToCart: (product: Product) => void;
-  removeFromCart: (productId: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
+  addToCart: (product: Product, selectedColor?: string) => void;
+  removeFromCart: (productId: string, selectedColor?: string) => void;
+  updateQuantity: (productId: string, quantity: number, selectedColor?: string) => void;
   clearCart: () => void;
   cartCount: number;
   cartTotal: number;
@@ -20,33 +21,43 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const { toast } = useToast();
 
-  const addToCart = useCallback((product: Product) => {
+  const addToCart = useCallback((product: Product, selectedColor?: string) => {
     setCartItems(prevItems => {
-      const existingItem = prevItems.find(item => item.id === product.id);
+      // An item is unique by its ID and its color
+      const existingItem = prevItems.find(item => 
+        item.id === product.id && item.selectedColor === selectedColor
+      );
+      
       if (existingItem) {
         return prevItems.map(item =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+          item.id === product.id && item.selectedColor === selectedColor
+            ? { ...item, quantity: item.quantity + 1 } 
+            : item
         );
       }
-      return [...prevItems, { ...product, quantity: 1 }];
+      return [...prevItems, { ...product, quantity: 1, selectedColor }];
     });
     toast({
         title: "Added to cart",
-        description: `${product.name} has been added to your cart.`,
+        description: `${product.name} ${selectedColor ? `(${selectedColor})` : ''} has been added to your cart.`,
     });
   }, [toast]);
 
-  const removeFromCart = useCallback((productId: string) => {
-    setCartItems(prevItems => prevItems.filter(item => item.id !== productId));
+  const removeFromCart = useCallback((productId: string, selectedColor?: string) => {
+    setCartItems(prevItems => prevItems.filter(item => 
+      !(item.id === productId && item.selectedColor === selectedColor)
+    ));
   }, []);
 
-  const updateQuantity = useCallback((productId: string, quantity: number) => {
+  const updateQuantity = useCallback((productId: string, quantity: number, selectedColor?: string) => {
     if (quantity <= 0) {
-      removeFromCart(productId);
+      removeFromCart(productId, selectedColor);
     } else {
       setCartItems(prevItems =>
         prevItems.map(item =>
-          item.id === productId ? { ...item, quantity } : item
+          item.id === productId && item.selectedColor === selectedColor 
+            ? { ...item, quantity } 
+            : item
         )
       );
     }

@@ -16,7 +16,8 @@ export const products: Product[] = [
       'Flight Time': '30 minutes',
       'Range': '5 km',
       'Weight': '570g'
-    }
+    },
+    colors: ['Black', 'White']
   },
   {
     id: 'smartwatch-v2',
@@ -30,7 +31,8 @@ export const products: Product[] = [
       'Battery Life': '14 days',
       'Water Resistance': '5 ATM',
       'Sensors': 'Heart Rate, SpO2, GPS'
-    }
+    },
+    colors: ['Midnight Gray', 'Rose Gold', 'Silver']
   },
   {
     id: 'vr-pro',
@@ -44,7 +46,8 @@ export const products: Product[] = [
       'Refresh Rate': '120Hz',
       'Field of View': '110 degrees',
       'Tracking': 'Inside-out'
-    }
+    },
+    colors: ['Obsidian Black']
   },
   {
     id: 'earbuds-air',
@@ -58,7 +61,8 @@ export const products: Product[] = [
       'Playtime': '6 hours (24 hours with case)',
       'Connectivity': 'Bluetooth 5.2',
       'Drivers': '10mm Dynamic'
-    }
+    },
+    colors: ['White', 'Black', 'Blue']
   },
   {
     id: 'console-z',
@@ -86,7 +90,8 @@ export const products: Product[] = [
       'Battery': '12 hours',
       'Waterproof': 'IPX7',
       'Connectivity': 'Bluetooth 5.0'
-    }
+    },
+    colors: ['Red', 'Blue', 'Black']
   },
   {
     id: 'laptop-pro',
@@ -100,7 +105,8 @@ export const products: Product[] = [
       'RAM': '16GB LPDDR5',
       'Storage': '1TB NVMe SSD',
       'Display': '14" 2.8K OLED'
-    }
+    },
+    colors: ['Space Gray']
   },
   {
     id: 'phone-galaxy',
@@ -114,7 +120,8 @@ export const products: Product[] = [
       'Camera': '200MP Wide, 12MP Ultra-Wide, 10MP Telephoto',
       'Processor': 'Snapdragon 9 Gen 2',
       'Battery': '5000mAh'
-    }
+    },
+    colors: ['Phantom Black', 'Cream', 'Green', 'Lavender']
   },
   {
     id: 'camera-r7',
@@ -142,7 +149,8 @@ export const products: Product[] = [
       'Display': '10.9" Liquid Retina',
       'Storage': '256GB',
       'Camera': '12MP Wide'
-    }
+    },
+    colors: ['Space Gray', 'Starlight', 'Pink', 'Purple', 'Blue']
   },
   {
     id: 'headphones-quiet',
@@ -156,7 +164,8 @@ export const products: Product[] = [
       'Noise Cancellation': 'Adaptive ANC',
       'Battery Life': '30 hours',
       'Connectivity': 'Bluetooth 5.3, Multipoint'
-    }
+    },
+    colors: ['Black', 'Silver', 'Midnight Blue']
   },
   {
     id: 'thermostat-gen4',

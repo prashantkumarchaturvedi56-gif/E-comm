@@ -6,8 +6,10 @@ export interface Product {
   category: string;
   image: string;
   specifications: { [key: string]: string };
+  colors?: string[];
 }
 
 export interface CartItem extends Product {
   quantity: number;
+  selectedColor?: string;
 }

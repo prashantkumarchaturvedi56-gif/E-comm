@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import Link from "next/link";
@@ -47,6 +48,8 @@ export function Header() {
   const navLinks = [
     { href: "/", label: t('navHome') },
     { href: "/products", label: t('navProducts') },
+    { href: "/about", label: t('navAbout') },
+    { href: "/contact", label: t('navContact') },
   ];
 
   const closeSheet = () => setIsSheetOpen(false);

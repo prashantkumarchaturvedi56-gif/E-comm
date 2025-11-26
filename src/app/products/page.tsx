@@ -31,15 +31,26 @@ export default function ProductsPage() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [selectedColors, setSelectedColors] = useState<string[]>([]);
   const [priceRange, setPriceRange] = useState({ min: '', max: '' });
 
   const categories = useMemo(() => [...new Set(products.map((p) => p.category))], []);
+  const colors = useMemo(() => [...new Set(products.flatMap(p => p.colors || []))], []);
+
 
   const handleCategoryChange = (category: string) => {
     setSelectedCategories((prev) =>
       prev.includes(category)
         ? prev.filter((c) => c !== category)
         : [...prev, category]
+    );
+  };
+  
+  const handleColorChange = (color: string) => {
+    setSelectedColors((prev) =>
+      prev.includes(color)
+        ? prev.filter((c) => c !== color)
+        : [...prev, color]
     );
   };
 
@@ -53,18 +64,23 @@ export default function ProductsPage() {
       const matchesCategory =
         selectedCategories.length === 0 ||
         selectedCategories.includes(product.category);
+        
+      const matchesColor =
+        selectedColors.length === 0 ||
+        (product.colors && product.colors.some(c => selectedColors.includes(c)));
 
       const minPrice = priceRange.min !== '' ? parseFloat(priceRange.min) : 0;
       const maxPrice = priceRange.max !== '' ? parseFloat(priceRange.max) : Infinity;
       const matchesPrice = product.price >= minPrice && product.price <= maxPrice;
 
-      return matchesSearch && matchesCategory && matchesPrice;
+      return matchesSearch && matchesCategory && matchesColor && matchesPrice;
     });
-  }, [searchQuery, selectedCategories, priceRange]);
+  }, [searchQuery, selectedCategories, selectedColors, priceRange]);
 
   const resetFilters = () => {
     setSearchQuery('');
     setSelectedCategories([]);
+    setSelectedColors([]);
     setPriceRange({ min: '', max: '' });
   };
 
@@ -97,7 +113,7 @@ export default function ProductsPage() {
                   />
                 </div>
 
-                <Accordion type="multiple" defaultValue={["category", "price"]} className="w-full">
+                <Accordion type="multiple" defaultValue={["category", "price", "color"]} className="w-full">
                   <AccordionItem value="category">
                     <AccordionTrigger className="text-base font-semibold">Category</AccordionTrigger>
                     <AccordionContent>
@@ -111,6 +127,26 @@ export default function ProductsPage() {
                             />
                             <Label htmlFor={category.toLowerCase()} className="font-normal">
                               {category}
+                            </Label>
+                          </div>
+                        ))}
+                      </div>
+                    </AccordionContent>
+                  </AccordionItem>
+                   <AccordionItem value="color">
+                    <AccordionTrigger className="text-base font-semibold">Color</AccordionTrigger>
+                    <AccordionContent>
+                      <div className="space-y-2 pt-2">
+                        {colors.map((color) => (
+                          <div key={color} className="flex items-center space-x-2">
+                            <Checkbox
+                              id={color.toLowerCase()}
+                              checked={selectedColors.includes(color)}
+                              onCheckedChange={() => handleColorChange(color)}
+                            />
+                            <Label htmlFor={color.toLowerCase()} className="font-normal flex items-center gap-2">
+                              <div className="w-4 h-4 rounded-full border" style={{ backgroundColor: color.split(' ')[0].toLowerCase() }}/>
+                              {color}
                             </Label>
                           </div>
                         ))}

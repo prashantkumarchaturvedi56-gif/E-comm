@@ -3,6 +3,8 @@
   "appName": "gadezzz",
   "navHome": "Home",
   "navProducts": "Products",
+  "navAbout": "About Us",
+  "navContact": "Contact Us",
   "searchPlaceholder": "Search for gadgets...",
   "cart": "Cart",
   "login": "Login",
@@ -20,5 +22,14 @@
   "chatbotWelcome": "Hi! I'm Cruz. How can I help you find the perfect gadget today?",
   "chatbotPlaceholder": "Ask Cruz about products, features, etc.",
   "voiceSearch": "Voice Search",
-  "chatbotName": "Cruz"
+  "chatbotName": "Cruz",
+  "aboutUs": "About Us",
+  "aboutUsText": "gadezzz is your ultimate destination for the latest and greatest in electronic gadgets. We are passionate about technology and committed to bringing you the most innovative products on the market. From smartphones to drones, we have everything you need to stay ahead of the curve.",
+  "contactUs": "Contact Us",
+  "contactUsText": "Have a question or need support? We'd love to hear from you.",
+  "formName": "Name",
+  "formEmail": "Email",
+  "formMessage": "Message",
+  "formSubmit": "Send Message",
+  "color": "Color"
 }

@@ -1,3 +1,5 @@
+
+'use client';
 import { MainLayout } from '@/components/layout/main-layout';
 import { products } from '@/lib/products';
 import { notFound } from 'next/navigation';
@@ -9,8 +11,11 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { getGadgetRecommendations } from '@/ai/flows/ai-powered-recommendations';
 import { ProductComparison } from '@/components/products/product-comparison';
 import type { Product } from '@/lib/types';
-import { Suspense } from 'react';
+import { Suspense, useState, useMemo } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
+import { useLanguage } from '@/hooks/use-language';
 
 async function ComparisonSection({ product }: { product: Product }) {
   let similarProduct: Product | undefined;
@@ -52,8 +57,10 @@ function ComparisonFallback() {
     )
 }
 
-export default function ProductDetailPage({ params }: { params: { id: string } }) {
-  const product = products.find((p) => p.id === params.id);
+function ProductPageContent({ params }: { params: { id: string } }) {
+  const { t } = useLanguage();
+  const product = useMemo(() => products.find((p) => p.id === params.id), [params.id]);
+  const [selectedColor, setSelectedColor] = useState<string | undefined>(product?.colors?.[0]);
 
   if (!product) {
     notFound();
@@ -82,8 +89,31 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
           <div className="flex flex-col gap-6">
             <h1 className="text-3xl md:text-4xl font-bold font-headline">{product.name}</h1>
             <p className="text-lg text-muted-foreground">{product.description}</p>
+            
+            {product.colors && product.colors.length > 0 && (
+              <div>
+                <Label className="text-lg font-semibold">{t('color')}: {selectedColor}</Label>
+                <RadioGroup 
+                  defaultValue={selectedColor} 
+                  onValueChange={setSelectedColor}
+                  className="flex gap-2 mt-2"
+                >
+                  {product.colors.map(color => (
+                    <RadioGroupItem 
+                      key={color} 
+                      value={color} 
+                      id={`color-${color}`}
+                      className="h-8 w-8 border-2"
+                      style={{ backgroundColor: color.split(' ')[0].toLowerCase() }}
+                      aria-label={color}
+                    />
+                  ))}
+                </RadioGroup>
+              </div>
+            )}
+            
             <p className="text-4xl font-bold">₹{product.price.toLocaleString('en-IN')}</p>
-            <AddToCartButton product={product} />
+            <AddToCartButton product={{...product, selectedColor: selectedColor}} />
 
             <Card>
               <CardHeader>
@@ -113,4 +143,9 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
       </div>
     </MainLayout>
   );
+}
+
+
+export default function ProductDetailPage({ params }: { params: { id: string } }) {
+  return <ProductPageContent params={params} />;
 }
