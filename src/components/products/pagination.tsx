@@ -1,11 +1,9 @@
 "use client";
 
 import { usePathname, useSearchParams } from 'next/navigation';
-import Link from 'next/link';
 import {
   Pagination,
   PaginationContent,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationNext,
@@ -28,6 +26,10 @@ export function CustomPagination({ currentPage, totalPages }: CustomPaginationPr
   };
 
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+
+  if (totalPages <= 1) {
+    return null;
+  }
 
   return (
     <Pagination>
