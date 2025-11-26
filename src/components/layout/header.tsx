@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -9,15 +10,39 @@ import { LanguageSwitcher } from "@/components/common/language-switcher";
 import { VoiceSearch } from "@/components/common/voice-search";
 import { useLanguage } from "@/hooks/use-language";
 import { useCart } from "@/hooks/use-cart";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { Popover, PopoverContent, PopoverTrigger, PopoverAnchor } from "@/components/ui/popover";
+import { products } from "@/lib/products";
+import type { Product } from "@/lib/types";
+import Image from "next/image";
 
 export function Header() {
   const { t } = useLanguage();
   const { cartCount } = useCart();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const isMobile = useIsMobile();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
+  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+
+  useEffect(() => {
+    if (searchQuery.trim().length > 1) {
+      const lowerCaseQuery = searchQuery.toLowerCase();
+      const results = products.filter(
+        (product) =>
+          product.name.toLowerCase().includes(lowerCaseQuery) ||
+          product.description.toLowerCase().includes(lowerCaseQuery) ||
+          product.category.toLowerCase().includes(lowerCaseQuery)
+      );
+      setFilteredProducts(results);
+      setIsPopoverOpen(results.length > 0);
+    } else {
+      setFilteredProducts([]);
+      setIsPopoverOpen(false);
+    }
+  }, [searchQuery]);
 
   const navLinks = [
     { href: "/", label: t('navHome') },
@@ -25,6 +50,65 @@ export function Header() {
   ];
 
   const closeSheet = () => setIsSheetOpen(false);
+  const closePopover = () => {
+    setIsPopoverOpen(false);
+    setSearchQuery("");
+  };
+
+
+  const searchBar = (
+    <div className="hidden md:flex flex-1 max-w-sm items-center">
+      <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
+        <PopoverAnchor asChild>
+          <div className="relative w-full">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              type="search"
+              placeholder={t('searchPlaceholder')}
+              className="pl-10"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={() => searchQuery.length > 1 && setIsPopoverOpen(true)}
+            />
+            <VoiceSearch />
+          </div>
+        </PopoverAnchor>
+        <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0">
+          <div className="p-2 text-sm text-muted-foreground">
+            Found {filteredProducts.length} product{filteredProducts.length === 1 ? '' : 's'}.
+          </div>
+          <ul className="divide-y">
+            {filteredProducts.map((product) => (
+              <li key={product.id}>
+                <Link
+                  href={`/products/${product.id}`}
+                  className="flex items-center gap-4 p-2 hover:bg-accent transition-colors"
+                  onClick={closePopover}
+                >
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    width={40}
+                    height={40}
+                    className="rounded-md object-cover"
+                  />
+                  <div className="flex-1">
+                    <p className="font-medium text-sm">{product.name}</p>
+                    <p className="text-xs text-muted-foreground">${product.price.toFixed(2)}</p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+             {filteredProducts.length === 0 && searchQuery.length > 1 && (
+                <li className="p-4 text-center text-sm text-muted-foreground">
+                  No products found.
+                </li>
+             )}
+          </ul>
+        </PopoverContent>
+      </Popover>
+    </div>
+  );
 
   const desktopNav = (
     <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
@@ -96,15 +180,7 @@ export function Header() {
         {!isMobile && desktopNav}
         
         <div className="flex flex-1 items-center justify-end gap-4">
-          <div className="hidden md:flex flex-1 max-w-sm items-center relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              type="search"
-              placeholder={t('searchPlaceholder')}
-              className="pl-10"
-            />
-            <VoiceSearch />
-          </div>
+          {searchBar}
 
           <LanguageSwitcher />
 
