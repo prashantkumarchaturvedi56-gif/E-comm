@@ -14,7 +14,7 @@ import { useCart } from "@/hooks/use-cart";
 import React, { useState, useEffect, useMemo } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Popover, PopoverContent, PopoverTrigger, PopoverAnchor } from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverAnchor } from "@/components/ui/popover";
 import { products } from "@/lib/products";
 import type { Product } from "@/lib/types";
 import Image from "next/image";
@@ -341,4 +341,5 @@ ListItem.displayName = "ListItem"
     
 
     
+
 
