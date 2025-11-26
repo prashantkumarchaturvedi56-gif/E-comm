@@ -1,8 +1,9 @@
 
+
 "use client";
 
 import Link from "next/link";
-import { Search, ShoppingCart, User, Menu, Bot, X, LogOut, Package, CircleUser, Tv2 } from "lucide-react";
+import { Search, ShoppingCart, User, Menu, Orbit, X, LogOut, Package, CircleUser, Tv2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -208,7 +209,7 @@ export function Header() {
         <div className="flex flex-col h-full">
             <div className="flex justify-between items-center border-b pb-4">
                 <Link href="/" className="flex items-center gap-2" onClick={closeSheet}>
-                    <Bot className="h-6 w-6 text-primary" />
+                    <Orbit className="h-6 w-6 text-primary" />
                     <span className="font-bold text-lg">{t('appName')}</span>
                 </Link>
                 <Button variant="ghost" size="icon" onClick={closeSheet}>
@@ -271,7 +272,7 @@ export function Header() {
           {isMobile ? mobileNav : null}
           
           <Link href="/" className="flex items-center gap-2 mr-6">
-            <Bot className="h-6 w-6 text-primary" />
+            <Orbit className="h-6 w-6 text-primary" />
             <span className="font-bold text-lg">{t('appName')}</span>
           </Link>
 
@@ -336,5 +337,7 @@ const ListItem = React.forwardRef<
   )
 })
 ListItem.displayName = "ListItem"
+
+    
 
     
