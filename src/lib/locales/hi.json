@@ -1,0 +1,23 @@
+
+{
+  "appName": "गैजेट्ज़",
+  "navHome": "होम",
+  "navProducts": "उत्पाद",
+  "searchPlaceholder": "गैजेट्स खोजें...",
+  "cart": "कार्ट",
+  "login": "लॉग इन करें",
+  "trending": "ट्रेंडिंग",
+  "viewAll": "सभी देखें",
+  "addToCart": "कार्ट में डालें",
+  "specifications": "विशेष विवरण",
+  "recommendations": "आपको यह भी पसंद आ सकता है",
+  "emptyCart": "आपकी कार्ट खाली है।",
+  "continueShopping": "खरीदारी जारी रखें",
+  "cartTotal": "कुल",
+  "checkout": "चेकआउट",
+  "username": "उपयोगकर्ता नाम",
+  "password": "पासवर्ड",
+  "chatbotWelcome": "नमस्ते! आज मैं आपके लिए सही गैजेट ढूंढने में कैसे मदद कर सकता हूँ?",
+  "chatbotPlaceholder": "उत्पादों, सुविधाओं आदि के बारे में पूछें।",
+  "voiceSearch": "ध्वनि खोज"
+}

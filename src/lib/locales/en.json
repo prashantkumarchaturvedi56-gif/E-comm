@@ -1,0 +1,23 @@
+
+{
+  "appName": "gadezzz",
+  "navHome": "Home",
+  "navProducts": "Products",
+  "searchPlaceholder": "Search for gadgets...",
+  "cart": "Cart",
+  "login": "Login",
+  "trending": "Trending",
+  "viewAll": "View All",
+  "addToCart": "Add to Cart",
+  "specifications": "Specifications",
+  "recommendations": "You Might Also Like",
+  "emptyCart": "Your cart is empty.",
+  "continueShopping": "Continue Shopping",
+  "cartTotal": "Total",
+  "checkout": "Checkout",
+  "username": "Username",
+  "password": "Password",
+  "chatbotWelcome": "Hi! How can I help you find the perfect gadget today?",
+  "chatbotPlaceholder": "Ask about products, features, etc.",
+  "voiceSearch": "Voice Search"
+}

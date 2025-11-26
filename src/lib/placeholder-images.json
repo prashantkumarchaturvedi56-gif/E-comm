@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "drone",
+      "description": "A modern quadcopter drone.",
+      "imageUrl": "https://images.unsplash.com/photo-1688332370949-3cc974978332?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkcm9uZSUyMGZseWluZ3xlbnwwfHx8fDE3NjQwODA2Nzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "drone flying"
+    },
+    {
+      "id": "smartwatch",
+      "description": "A sleek and stylish smartwatch.",
+      "imageUrl": "https://images.unsplash.com/photo-1619037961380-5ab533fc7129?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzbWFydHdhdGNoJTIwZGlzcGxheXxlbnwwfHx8fDE3NjQxNjMxMzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smartwatch display"
+    },
+    {
+      "id": "vr-headset",
+      "description": "A virtual reality headset.",
+      "imageUrl": "https://images.unsplash.com/photo-1657734240326-8f2ab858a2dd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx2ciUyMGhlYWRzZXR8ZW58MHx8fHwxNzY0MTQ1MzM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vr headset"
+    },
+    {
+      "id": "wireless-earbuds",
+      "description": "Compact wireless earbuds in a charging case.",
+      "imageUrl": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3aXJlbGVzcyUyMGVhcmJ1ZHN8ZW58MHx8fHwxNzY0MTQ2NzExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wireless earbuds"
+    },
+    {
+      "id": "gaming-console",
+      "description": "A next-generation gaming console.",
+      "imageUrl": "https://images.unsplash.com/photo-1580234797602-22c37b2a6230?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxnYW1pbmclMjBjb25zb2xlfGVufDB8fHx8MTc2NDA2NzM5OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gaming console"
+    },
+    {
+      "id": "portable-speaker",
+      "description": "A bluetooth portable speaker.",
+      "imageUrl": "https://images.unsplash.com/photo-1589256469067-ea99122bbdc4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwb3J0YWJsZSUyMHNwZWFrZXJ8ZW58MHx8fHwxNzY0MTQ2NzExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "portable speaker"
+    },
+    {
+      "id": "laptop",
+      "description": "A thin and light ultrabook laptop.",
+      "imageUrl": "https://images.unsplash.com/photo-1759668358492-927c1a1062b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtb2Rlcm4lMjBsYXB0b3B8ZW58MHx8fHwxNzY0MTQwNDQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern laptop"
+    },
+    {
+      "id": "smartphone",
+      "description": "A modern smartphone with a large display.",
+      "imageUrl": "https://images.unsplash.com/photo-1675752520743-c449b6f9341a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzbWFydHBob25lJTIwc2NyZWVufGVufDB8fHx8MTc2NDA2MzE4NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smartphone screen"
+    },
+    {
+      "id": "camera",
+      "description": "A professional mirrorless camera.",
+      "imageUrl": "https://images.unsplash.com/photo-1720958371916-03809cae5cc5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2FtZXJhJTIwbGVuc3xlbnwwfHx8fDE3NjQxMDE4NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "camera lens"
+    },
+    {
+      "id": "tablet",
+      "description": "A tablet device for productivity and entertainment.",
+      "imageUrl": "https://images.unsplash.com/photo-1628591459313-a64214c5bfac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx0YWJsZXQlMjBjb21wdXRlcnxlbnwwfHx8fDE3NjQxODYxNzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tablet computer"
+    },
+    {
+      "id": "headphones",
+      "description": "Over-ear noise-cancelling headphones.",
+      "imageUrl": "https://images.unsplash.com/photo-1545127398-14699f92334b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxoZWFkcGhvbmVzfGVufDB8fHx8MTc2NDEzMDYwMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "headphones"
+    },
+    {
+      "id": "smart-thermostat",
+      "description": "A smart home thermostat.",
+      "imageUrl": "https://images.unsplash.com/photo-1619140099965-06d74aaf51fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzbWFydCUyMHRoZXJtb3N0YXR8ZW58MHx8fHwxNzY0MTg2MTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smart thermostat"
+    }
+  ]
 }
