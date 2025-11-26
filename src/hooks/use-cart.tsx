@@ -75,7 +75,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const applyCoupon = useCallback((code: string) => {
-    if (code.toLowerCase() === 'gadezzz') {
+    if (code.toLowerCase() === 'techspherex') {
       setCouponCode(code);
       setDiscount(0.5); // 50% discount
       toast({

@@ -5,8 +5,8 @@ import { LanguageProvider } from '@/hooks/use-language';
 import { CartProvider } from '@/hooks/use-cart';
 
 export const metadata: Metadata = {
-  title: 'gadezzz - Your Electronics Hub',
-  description: 'Discover the latest in trending electronics at gadezzz.',
+  title: 'TechSphereX - Your Electronics Hub',
+  description: 'Discover the latest in trending electronics at TechSphereX.',
 };
 
 export default function RootLayout({

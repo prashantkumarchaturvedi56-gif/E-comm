@@ -53,7 +53,7 @@ export function ProductComparison({ product1, product2 }: ProductComparisonProps
                 </TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="font-medium">gadezzz Offer</TableCell>
+                <TableCell className="font-medium">TechSphereX Offer</TableCell>
                 <TableCell className="text-center text-lg font-bold text-primary">₹{product1.price.toLocaleString('en-IN')}</TableCell>
                 <TableCell className="text-center text-lg font-bold text-primary">₹{product2.price.toLocaleString('en-IN')}</TableCell>
               </TableRow>
