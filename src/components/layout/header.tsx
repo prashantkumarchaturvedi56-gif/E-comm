@@ -145,7 +145,7 @@ export function Header() {
       <NavigationMenuList>
         {navLinks.slice(0,1).map(link => (
             <NavigationMenuItem key={link.href}>
-                <Link href={link.href} legacyBehavior passHref>
+                <Link href={link.href} legacyBehavior={false} passHref>
                     <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                         {link.label}
                     </NavigationMenuLink>
@@ -186,7 +186,7 @@ export function Header() {
         </NavigationMenuItem>
         {navLinks.slice(2).map(link => (
           <NavigationMenuItem key={link.href}>
-            <Link href={link.href} legacyBehavior passHref>
+            <Link href={link.href} legacyBehavior={false} passHref>
               <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                 {link.label}
               </NavigationMenuLink>
