@@ -94,7 +94,7 @@ export function Header() {
                   />
                   <div className="flex-1">
                     <p className="font-medium text-sm">{product.name}</p>
-                    <p className="text-xs text-muted-foreground">${product.price.toFixed(2)}</p>
+                    <p className="text-xs text-muted-foreground">₹{product.price.toLocaleString('en-IN')}</p>
                   </div>
                 </Link>
               </li>

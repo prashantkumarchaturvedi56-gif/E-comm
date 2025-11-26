@@ -37,7 +37,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <p className="text-sm text-muted-foreground line-clamp-2">{product.description}</p>
         </CardContent>
         <CardFooter className="p-4 pt-0 flex justify-between items-center mt-auto">
-          <p className="text-lg font-semibold">${product.price.toFixed(2)}</p>
+          <p className="text-lg font-semibold">₹{product.price.toLocaleString('en-IN')}</p>
         </CardFooter>
       </Link>
       <div className="p-4 pt-0">

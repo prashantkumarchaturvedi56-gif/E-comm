@@ -8,7 +8,7 @@ export const products: Product[] = [
     id: 'drone-x1',
     name: 'AeroGlide X1 Drone',
     description: 'Capture stunning aerial footage with the AeroGlide X1. Features a 4K camera, 30-minute flight time, and advanced obstacle avoidance.',
-    price: 499.99,
+    price: 39999,
     category: 'Drones',
     image: findImage('drone'),
     specifications: {
@@ -22,7 +22,7 @@ export const products: Product[] = [
     id: 'smartwatch-v2',
     name: 'ChronoPulse V2',
     description: 'Stay connected and track your fitness with the ChronoPulse V2. A sleek design with a vibrant AMOLED display and long-lasting battery.',
-    price: 249.99,
+    price: 19999,
     category: 'Wearables',
     image: findImage('smartwatch'),
     specifications: {
@@ -36,7 +36,7 @@ export const products: Product[] = [
     id: 'vr-pro',
     name: 'NexusVR Pro Headset',
     description: 'Immerse yourself in virtual worlds with the NexusVR Pro. High-resolution displays and intuitive controllers for an unparalleled VR experience.',
-    price: 399.99,
+    price: 31999,
     category: 'Gaming',
     image: findImage('vr-headset'),
     specifications: {
@@ -50,7 +50,7 @@ export const products: Product[] = [
     id: 'earbuds-air',
     name: 'SoundSphere Air',
     description: 'Experience pure, uninterrupted audio with SoundSphere Air. Active noise cancellation and a compact design for on-the-go listening.',
-    price: 179.99,
+    price: 14399,
     category: 'Audio',
     image: findImage('wireless-earbuds'),
     specifications: {
@@ -64,7 +64,7 @@ export const products: Product[] = [
     id: 'console-z',
     name: 'Odyssey Console Z',
     description: 'The next generation of gaming is here. The Odyssey Console Z delivers lightning-fast load times, 8K graphics, and a revolutionary new controller.',
-    price: 599.99,
+    price: 47999,
     category: 'Gaming',
     image: findImage('gaming-console'),
     specifications: {
@@ -78,7 +78,7 @@ export const products: Product[] = [
     id: 'speaker-go',
     name: 'AmpliFi Go Speaker',
     description: 'Take the party with you. The AmpliFi Go delivers powerful sound in a rugged, waterproof package.',
-    price: 99.99,
+    price: 7999,
     category: 'Audio',
     image: findImage('portable-speaker'),
     specifications: {
@@ -92,7 +92,7 @@ export const products: Product[] = [
     id: 'laptop-pro',
     name: 'ZenithBook Pro 14',
     description: 'Unleash your creativity with the ZenithBook Pro 14. A stunning OLED display and powerful internals in an ultra-thin chassis.',
-    price: 1499.99,
+    price: 119999,
     category: 'Computers',
     image: findImage('laptop'),
     specifications: {
@@ -106,7 +106,7 @@ export const products: Product[] = [
     id: 'phone-galaxy',
     name: 'StellarPhone Galaxy',
     description: 'The universe in your pocket. A pro-grade camera system, intelligent battery, and our most vivid display ever.',
-    price: 1199.99,
+    price: 95999,
     category: 'Smartphones',
     image: findImage('smartphone'),
     specifications: {
@@ -120,7 +120,7 @@ export const products: Product[] = [
     id: 'camera-r7',
     name: 'Lumina R7 Camera',
     description: 'Professional full-frame mirrorless camera for enthusiasts and professionals. Unmatched image quality and speed.',
-    price: 2499.00,
+    price: 199920,
     category: 'Cameras',
     image: findImage('camera'),
     specifications: {
@@ -134,7 +134,7 @@ export const products: Product[] = [
     id: 'tablet-pad-air',
     name: 'OrionPad Air',
     description: 'Light meets might. The OrionPad Air is an incredibly versatile tablet with a beautiful Liquid Retina display and the powerful M2 chip.',
-    price: 599.00,
+    price: 47920,
     category: 'Computers',
     image: findImage('tablet'),
     specifications: {
@@ -148,7 +148,7 @@ export const products: Product[] = [
     id: 'headphones-quiet',
     name: 'AuraQuiet Pro Headphones',
     description: 'World-class noise cancellation, high-fidelity audio, and a comfortable design for all-day wear.',
-    price: 349.00,
+    price: 27920,
     category: 'Audio',
     image: findImage('headphones'),
     specifications: {
@@ -162,7 +162,7 @@ export const products: Product[] = [
     id: 'thermostat-gen4',
     name: 'EcoSmart Thermostat Gen 4',
     description: 'Save energy without thinking about it. The EcoSmart Thermostat learns your schedule and programs itself.',
-    price: 129.99,
+    price: 10399,
     category: 'Smart Home',
     image: findImage('smart-thermostat'),
     specifications: {
@@ -170,6 +170,62 @@ export const products: Product[] = [
       'Compatibility': '95% of heating and cooling systems',
       'Control': 'App, Voice Assistant',
       'Features': 'Learns schedule, remote control'
+    }
+  },
+  {
+    id: 'keyboard-mech',
+    name: 'Typist-X Mechanical Keyboard',
+    description: 'Elevate your typing experience. A customizable mechanical keyboard with RGB backlighting and hot-swappable switches.',
+    price: 13599,
+    category: 'Accessories',
+    image: 'https://picsum.photos/seed/keyboard/600/400',
+    specifications: {
+      'Switches': 'Gateron Brown (Hot-swappable)',
+      'Layout': '75%',
+      'Backlighting': 'Per-key RGB',
+      'Connectivity': 'USB-C, Bluetooth'
+    }
+  },
+  {
+    id: 'webcam-4k',
+    name: 'ClarityCam 4K Pro',
+    description: 'Look your best on video calls with the ClarityCam 4K Pro. Crystal-clear video, AI-powered framing, and dual microphones.',
+    price: 15999,
+    category: 'Accessories',
+    image: 'https://picsum.photos/seed/webcam/600/400',
+    specifications: {
+      'Resolution': '4K 30fps / 1080p 60fps',
+      'Field of View': '90 degrees',
+      'Focus': 'Autofocus',
+      'Microphone': 'Dual omnidirectional with noise reduction'
+    }
+  },
+  {
+    id: 'router-wifi6',
+    name: 'AeroConnect WiFi 6 Router',
+    description: 'Upgrade your home network to blazing-fast WiFi 6 speeds. Perfect for streaming, gaming, and a house full of smart devices.',
+    price: 18399,
+    category: 'Networking',
+    image: 'https://picsum.photos/seed/router/600/400',
+    specifications: {
+      'Standard': 'Wi-Fi 6 (802.11ax)',
+      'Speed': 'AX6000 (Up to 6 Gbps)',
+      'Coverage': 'Up to 2,500 sq ft',
+      'Ports': '1x 2.5G WAN, 4x 1G LAN'
+    }
+  },
+  {
+    id: 'projector-mini',
+    name: 'CineBeam Mini Projector',
+    description: 'Your personal cinema, anywhere. A compact and portable projector with a built-in battery and smart TV capabilities.',
+    price: 23999,
+    category: 'Home Entertainment',
+    image: 'https://picsum.photos/seed/projector/600/400',
+    specifications: {
+      'Resolution': '1080p Full HD',
+      'Brightness': '500 ANSI Lumens',
+      'Battery Life': '2.5 hours',
+      'OS': 'Android TV 11'
     }
   }
 ];

@@ -51,7 +51,7 @@ export function CartView() {
                     <h3>
                       <Link href={`/products/${product.id}`}>{product.name}</Link>
                     </h3>
-                    <p className="ml-4">${(product.price * product.quantity).toFixed(2)}</p>
+                    <p className="ml-4">₹{(product.price * product.quantity).toLocaleString('en-IN')}</p>
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground">{product.category}</p>
                 </div>
@@ -90,7 +90,7 @@ export function CartView() {
         <Separator />
         <div className="flex justify-between text-lg font-semibold">
             <p>{t('cartTotal')}</p>
-            <p>${cartTotal.toFixed(2)}</p>
+            <p>₹{cartTotal.toLocaleString('en-IN')}</p>
         </div>
         <div className="flex justify-end gap-2">
             <Button variant="outline" onClick={clearCart}>Clear Cart</Button>

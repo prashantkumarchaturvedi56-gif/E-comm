@@ -38,7 +38,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
           <div className="flex flex-col gap-6">
             <h1 className="text-3xl md:text-4xl font-bold font-headline">{product.name}</h1>
             <p className="text-lg text-muted-foreground">{product.description}</p>
-            <p className="text-4xl font-bold">${product.price.toFixed(2)}</p>
+            <p className="text-4xl font-bold">₹{product.price.toLocaleString('en-IN')}</p>
             <AddToCartButton product={product} />
 
             <Card>
