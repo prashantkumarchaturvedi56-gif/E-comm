@@ -106,7 +106,10 @@ export function TrendingItem({ product }: TrendingItemProps) {
           <p className="text-sm text-muted-foreground line-clamp-2">{product.description}</p>
         </CardContent>
         <CardFooter className="p-4 pt-0 flex justify-between items-center mt-auto z-10">
-          <p className="text-lg font-semibold">₹{product.price.toLocaleString('en-IN')}</p>
+          <div className="flex items-baseline gap-2">
+            <p className="text-lg font-semibold">₹{product.price.toLocaleString('en-IN')}</p>
+            <p className="text-sm text-muted-foreground line-through">₹{product.originalPrice.toLocaleString('en-IN')}</p>
+          </div>
           <Button
             onClick={() => addToCart(product)}
             size="sm"

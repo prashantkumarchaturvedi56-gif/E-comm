@@ -13,6 +13,7 @@ export interface Product {
   name: string;
   description: string;
   price: number;
+  originalPrice: number;
   category: string;
   image: string;
   specifications: { [key: string]: string };
@@ -21,6 +22,7 @@ export interface Product {
   guarantee?: string;
   origin?: string;
   reviews?: Review[];
+  bankOffer?: string;
 }
 
 export interface CartItem extends Product {

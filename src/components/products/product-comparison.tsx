@@ -53,9 +53,14 @@ export function ProductComparison({ product1, product2 }: ProductComparisonProps
                 </TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="font-medium">Price</TableCell>
-                <TableCell className="text-center text-lg font-bold">₹{product1.price.toLocaleString('en-IN')}</TableCell>
-                <TableCell className="text-center text-lg font-bold">₹{product2.price.toLocaleString('en-IN')}</TableCell>
+                <TableCell className="font-medium">gadezzz Offer</TableCell>
+                <TableCell className="text-center text-lg font-bold text-primary">₹{product1.price.toLocaleString('en-IN')}</TableCell>
+                <TableCell className="text-center text-lg font-bold text-primary">₹{product2.price.toLocaleString('en-IN')}</TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell className="font-medium">Original Price</TableCell>
+                <TableCell className="text-center text-muted-foreground line-through">₹{product1.originalPrice.toLocaleString('en-IN')}</TableCell>
+                <TableCell className="text-center text-muted-foreground line-through">₹{product2.originalPrice.toLocaleString('en-IN')}</TableCell>
               </TableRow>
               {allKeys.map(key => (
                 <TableRow key={key}>

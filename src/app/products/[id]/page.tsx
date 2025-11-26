@@ -14,10 +14,11 @@ import { Suspense, useState, useMemo, use } from 'react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { useLanguage } from '@/hooks/use-language';
-import { ShieldCheck, CalendarClock, Globe } from 'lucide-react';
+import { ShieldCheck, CalendarClock, Globe, Banknote, BadgePercent } from 'lucide-react';
 import { ProductReviews } from '@/components/products/product-reviews';
 import { ComparisonSection } from '@/components/products/comparison-section';
 import { ComparisonFallback } from '@/components/products/comparison-section';
+import { Badge } from '@/components/ui/badge';
 
 function ProductPageContent({ params }: { params: { id: string } }) {
   const { id } = params;
@@ -30,6 +31,7 @@ function ProductPageContent({ params }: { params: { id: string } }) {
   }
 
   const placeholder = PlaceHolderImages.find(p => p.imageUrl === product.image);
+  const discountPercentage = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
 
   return (
     <MainLayout>
@@ -45,6 +47,10 @@ function ProductPageContent({ params }: { params: { id: string } }) {
                   className="object-cover"
                   data-ai-hint={placeholder?.imageHint}
                 />
+                 <Badge className="absolute top-2 right-2 text-lg" variant="destructive">
+                    <BadgePercent className="mr-2 h-5 w-5" />
+                    {discountPercentage}% OFF
+                 </Badge>
               </div>
             </Card>
           </div>
@@ -75,7 +81,22 @@ function ProductPageContent({ params }: { params: { id: string } }) {
               </div>
             )}
             
-            <p className="text-4xl font-bold">₹{product.price.toLocaleString('en-IN')}</p>
+            <div className="flex items-baseline gap-4">
+                <p className="text-4xl font-bold text-primary">₹{product.price.toLocaleString('en-IN')}</p>
+                <p className="text-2xl text-muted-foreground line-through">₹{product.originalPrice.toLocaleString('en-IN')}</p>
+            </div>
+
+            {product.bankOffer && (
+                <Card className="bg-green-50 border border-green-200">
+                    <CardContent className="p-4">
+                        <div className="flex items-center gap-3 text-green-800">
+                            <Banknote className="h-6 w-6" />
+                            <p className="font-semibold">{product.bankOffer}</p>
+                        </div>
+                    </CardContent>
+                </Card>
+            )}
+
             <AddToCartButton product={{...product, selectedColor: selectedColor}} />
 
             <Card>
