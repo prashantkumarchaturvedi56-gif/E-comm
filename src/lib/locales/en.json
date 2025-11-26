@@ -17,7 +17,8 @@
   "checkout": "Checkout",
   "username": "Username",
   "password": "Password",
-  "chatbotWelcome": "Hi! How can I help you find the perfect gadget today?",
-  "chatbotPlaceholder": "Ask about products, features, etc.",
-  "voiceSearch": "Voice Search"
+  "chatbotWelcome": "Hi! I'm Cruz. How can I help you find the perfect gadget today?",
+  "chatbotPlaceholder": "Ask Cruz about products, features, etc.",
+  "voiceSearch": "Voice Search",
+  "chatbotName": "Cruz"
 }

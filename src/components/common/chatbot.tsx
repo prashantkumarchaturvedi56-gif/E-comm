@@ -79,7 +79,7 @@ export function Chatbot() {
           <header className="p-4 border-b flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Bot className="h-6 w-6 text-primary" />
-              <h3 className="font-semibold text-lg">{t('appName')} Assistant</h3>
+              <h3 className="font-semibold text-lg">{t('chatbotName')} Assistant</h3>
             </div>
             <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)}>
               <X className="h-5 w-5" />
