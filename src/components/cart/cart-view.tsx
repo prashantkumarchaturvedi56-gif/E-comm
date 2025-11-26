@@ -9,6 +9,7 @@ import { useLanguage } from '@/hooks/use-language';
 import { X, ShoppingCart } from 'lucide-react';
 import { CardContent, CardFooter } from '../ui/card';
 import { Separator } from '../ui/separator';
+import { CouponForm } from './coupon-form';
 
 export function CartView() {
   const { cartItems, removeFromCart, updateQuantity, cartTotal, clearCart } = useCart();
@@ -84,6 +85,8 @@ export function CartView() {
       </div>
     </CardContent>
     <CardFooter className="flex-col items-stretch gap-4 p-6">
+        <Separator />
+        <CouponForm />
         <Separator />
         <div className="flex justify-between text-lg font-semibold">
             <p>{t('cartTotal')}</p>
