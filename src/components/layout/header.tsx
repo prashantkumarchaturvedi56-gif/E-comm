@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import Link from "next/link";
@@ -74,6 +73,7 @@ export function Header() {
 
   const navLinks = [
     { href: "/", label: t('navHome') },
+    { href: "/products", label: t('navProducts') },
     { href: "/about", label: t('navAbout') },
     { href: "/contact", label: t('navContact') },
   ];
@@ -86,7 +86,7 @@ export function Header() {
 
 
   const searchBar = (
-    <div className="hidden md:flex flex-1 max-w-sm items-center">
+    <div className="relative flex-1 max-w-sm">
       <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
         <PopoverAnchor asChild>
           <div className="relative w-full">
@@ -142,13 +142,15 @@ export function Header() {
   const desktopNav = (
     <NavigationMenu>
       <NavigationMenuList>
-        <NavigationMenuItem>
-          <Link href="/" legacyBehavior passHref>
-            <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-              {t('navHome')}
-            </NavigationMenuLink>
-          </Link>
-        </NavigationMenuItem>
+        {navLinks.slice(0,1).map(link => (
+            <NavigationMenuItem key={link.href}>
+                <Link href={link.href} legacyBehavior passHref>
+                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                        {link.label}
+                    </NavigationMenuLink>
+                </Link>
+            </NavigationMenuItem>
+        ))}
         <NavigationMenuItem>
           <NavigationMenuTrigger>{t('navProducts')}</NavigationMenuTrigger>
           <NavigationMenuContent>
@@ -181,7 +183,7 @@ export function Header() {
             </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
-        {navLinks.slice(1).map(link => (
+        {navLinks.slice(2).map(link => (
           <NavigationMenuItem key={link.href}>
             <Link href={link.href} legacyBehavior passHref>
               <NavigationMenuLink className={navigationMenuTriggerStyle()}>
@@ -214,7 +216,6 @@ export function Header() {
                 </Button>
             </div>
             <nav className="flex flex-col gap-4 text-lg font-medium mt-8">
-              <Link href="/products" className="text-foreground/80 transition-colors hover:text-foreground" onClick={closeSheet}>{t('navProducts')}</Link>
               {navLinks.map(link => (
                 <Link
                   key={link.href}
@@ -265,44 +266,46 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center gap-4 px-4 md:px-6">
-        {isMobile ? mobileNav : null}
-        
-        <Link href="/" className="hidden md:flex items-center gap-2 mr-6">
-          <Bot className="h-6 w-6 text-primary" />
-          <span className="font-bold text-lg">{t('appName')}</span>
-        </Link>
-
-        {isMobile && (
-             <Link href="/" className="flex items-center gap-2">
-                <Bot className="h-6 w-6 text-primary" />
-                <span className="font-bold text-lg">{t('appName')}</span>
-            </Link>
-        )}
-
-        {!isMobile && desktopNav}
-        
-        <div className="flex flex-1 items-center justify-end gap-4">
-          {searchBar}
-
-          <LanguageSwitcher />
-
-          <Link href="/cart" aria-label="Open shopping cart">
-            <Button variant="ghost" size="icon" className="relative">
-              <ShoppingCart className="h-5 w-5" />
-              {cartCount > 0 && (
-                <Badge
-                  variant="default"
-                  className="absolute -top-2 -right-2 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs"
-                >
-                  {cartCount}
-                </Badge>
-              )}
-            </Button>
-          </Link>
+      <div className="container mx-auto px-4">
+        <div className="flex h-16 items-center gap-4">
+          {isMobile ? mobileNav : null}
           
-          {userMenu}
+          <Link href="/" className="flex items-center gap-2 mr-6">
+            <Bot className="h-6 w-6 text-primary" />
+            <span className="font-bold text-lg">{t('appName')}</span>
+          </Link>
+
+          {!isMobile && desktopNav}
+          
+          <div className="flex flex-1 items-center justify-end gap-2 md:gap-4">
+            <div className="hidden md:flex flex-1 justify-end">
+              {searchBar}
+            </div>
+
+            <LanguageSwitcher />
+
+            <Link href="/cart" aria-label="Open shopping cart">
+              <Button variant="ghost" size="icon" className="relative">
+                <ShoppingCart className="h-5 w-5" />
+                {cartCount > 0 && (
+                  <Badge
+                    variant="default"
+                    className="absolute -top-2 -right-2 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs"
+                  >
+                    {cartCount}
+                  </Badge>
+                )}
+              </Button>
+            </Link>
+            
+            {userMenu}
+          </div>
         </div>
+        {isMobile && (
+          <div className="pb-4">
+            {searchBar}
+          </div>
+        )}
       </div>
     </header>
   );
@@ -333,3 +336,5 @@ const ListItem = React.forwardRef<
   )
 })
 ListItem.displayName = "ListItem"
+
+    

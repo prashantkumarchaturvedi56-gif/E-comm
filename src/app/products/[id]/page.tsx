@@ -1,5 +1,4 @@
 
-
 'use client';
 import { MainLayout } from '@/components/layout/main-layout';
 import { products } from '@/lib/products';
@@ -87,9 +86,9 @@ function ProductPageContent({ params }: { params: { id: string } }) {
             </div>
 
             {product.bankOffer && (
-                <Card className="bg-green-50 border border-green-200">
+                <Card className="bg-green-50 border border-green-200 dark:bg-green-900/20 dark:border-green-800">
                     <CardContent className="p-4">
-                        <div className="flex items-center gap-3 text-green-800">
+                        <div className="flex items-center gap-3 text-green-800 dark:text-green-300">
                             <Banknote className="h-6 w-6" />
                             <p className="font-semibold">{product.bankOffer}</p>
                         </div>
@@ -100,7 +99,7 @@ function ProductPageContent({ params }: { params: { id: string } }) {
             <AddToCartButton product={{...product, selectedColor: selectedColor}} />
 
             <Card>
-              <CardContent className="p-6 grid grid-cols-2 gap-4">
+              <CardContent className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {product.warranty && <div className="flex items-start gap-3">
                       <CalendarClock className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
                       <div>
@@ -162,3 +161,5 @@ export default function ProductDetailPage({ params }: { params: { id: string } |
   const resolvedParams = use(Promise.resolve(params));
   return <ProductPageContent params={resolvedParams} />;
 }
+
+    
