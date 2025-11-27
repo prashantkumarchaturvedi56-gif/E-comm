@@ -3,7 +3,7 @@
 "use client";
 
 import Link from "next/link";
-import { Search, ShoppingCart, User, Menu, Orbit, X, LogOut, Package, CircleUser, Tv2 } from "lucide-react";
+import { Search, ShoppingCart, User, Menu, Orbit, X, LogOut, Package, CircleUser, Tv2, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -246,6 +246,12 @@ export function Header() {
                 <Link href="/login">
                   <CircleUser className="mr-2 h-4 w-4" />
                   <span>My Profile</span>
+                </Link>
+            </DropdownMenuItem>
+             <DropdownMenuItem asChild>
+                <Link href="/dashboard">
+                  <LayoutDashboard className="mr-2 h-4 w-4" />
+                  <span>Dashboard</span>
                 </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
