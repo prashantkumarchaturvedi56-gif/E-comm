@@ -29,10 +29,12 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/hooks/use-auth";
 
 export function Header() {
   const { t } = useLanguage();
   const { cartCount } = useCart();
+  const { user, signOut } = useAuth();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const isMobile = useIsMobile();
   const [searchQuery, setSearchQuery] = useState("");
@@ -242,31 +244,40 @@ export function Header() {
             </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
+          {user ? (
+            <>
+              <DropdownMenuItem asChild>
+                  <Link href="/account/profile">
+                    <CircleUser className="mr-2 h-4 w-4" />
+                    <span>My Profile</span>
+                  </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                  <Link href="/dashboard">
+                    <LayoutDashboard className="mr-2 h-4 w-4" />
+                    <span>Dashboard</span>
+                  </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                  <Link href="/account/orders">
+                      <Package className="mr-2 h-4 w-4" />
+                      <span>My Orders</span>
+                  </Link>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => signOut()}>
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>Logout</span>
+              </DropdownMenuItem>
+            </>
+          ) : (
             <DropdownMenuItem asChild>
                 <Link href="/login">
                   <CircleUser className="mr-2 h-4 w-4" />
-                  <span>My Profile</span>
+                  <span>Login</span>
                 </Link>
             </DropdownMenuItem>
-             <DropdownMenuItem asChild>
-                <Link href="/dashboard">
-                  <LayoutDashboard className="mr-2 h-4 w-4" />
-                  <span>Dashboard</span>
-                </Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-                <Link href="/account/orders">
-                    <Package className="mr-2 h-4 w-4" />
-                    <span>My Orders</span>
-                </Link>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
-                <Link href="/login">
-                    <LogOut className="mr-2 h-4 w-4" />
-                    <span>Logout</span>
-                </Link>
-            </DropdownMenuItem>
+          )}
         </DropdownMenuContent>
     </DropdownMenu>
   );

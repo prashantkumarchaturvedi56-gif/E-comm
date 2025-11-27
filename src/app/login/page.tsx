@@ -14,9 +14,35 @@ import { Label } from "@/components/ui/label";
 import { MainLayout } from "@/components/layout/main-layout";
 import { useLanguage } from "@/hooks/use-language";
 import Link from "next/link";
+import { useAuth } from "@/hooks/use-auth";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const { t } = useLanguage();
+  const { signInWithEmail, signInWithGoogle } = useAuth();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
+
+  const handleEmailLogin = async () => {
+    try {
+      await signInWithEmail(email, password);
+      router.push('/');
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    try {
+      await signInWithGoogle();
+      router.push('/');
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  };
 
   return (
     <MainLayout>
@@ -32,9 +58,10 @@ export default function LoginPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
+               {error && <p className="text-red-500 text-sm text-center">{error}</p>}
               <div className="space-y-2">
-                <Label htmlFor="username">{t('username')}</Label>
-                <Input id="username" placeholder="your@email.com" required />
+                <Label htmlFor="email">{t('formEmail')}</Label>
+                <Input id="email" placeholder="your@email.com" required type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
               </div>
               <div className="space-y-2">
                 <div className="flex items-center">
@@ -46,11 +73,14 @@ export default function LoginPage() {
                     Forgot your password?
                   </Link>
                 </div>
-                <Input id="password" type="password" required />
+                <Input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
               </div>
             </CardContent>
             <CardFooter className="flex flex-col gap-4">
-              <Button className="w-full">{t('login')}</Button>
+              <Button className="w-full" onClick={handleEmailLogin}>{t('login')}</Button>
+              <Button variant="outline" className="w-full" onClick={handleGoogleLogin}>
+                Sign in with Google
+              </Button>
               <div className="text-center text-sm">
                 Don&apos;t have an account?{" "}
                 <Link href="#" className="underline">
