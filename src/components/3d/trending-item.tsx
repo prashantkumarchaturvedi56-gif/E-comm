@@ -3,13 +3,11 @@
 import React, { useRef, useEffect } from 'react';
 import * as THREE from 'three';
 import Link from 'next/link';
-import Image from 'next/image';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import type { Product } from '@/lib/types';
 import { useCart } from '@/hooks/use-cart';
 import { useLanguage } from '@/hooks/use-language';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 interface TrendingItemProps {
   product: Product;
@@ -19,7 +17,6 @@ export function TrendingItem({ product }: TrendingItemProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const { addToCart } = useCart();
   const { t } = useLanguage();
-  const placeholder = PlaceHolderImages.find(p => p.imageUrl === product.image);
 
   useEffect(() => {
     if (!mountRef.current) return;
@@ -105,7 +102,7 @@ export function TrendingItem({ product }: TrendingItemProps) {
           </CardTitle>
           <p className="text-sm text-muted-foreground line-clamp-2">{product.description}</p>
         </CardContent>
-        <CardFooter className="p-4 pt-0 flex justify-between items-center mt-auto z-10">
+        <CardFooter className="p-4 pt-0 flex justify-between items-center z-10">
           <div className="flex items-baseline gap-2">
             <p className="text-lg font-semibold">₹{product.price.toLocaleString('en-IN')}</p>
             <p className="text-sm text-muted-foreground line-through">₹{product.originalPrice.toLocaleString('en-IN')}</p>

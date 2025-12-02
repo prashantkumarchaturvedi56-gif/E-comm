@@ -26,7 +26,7 @@ export function ProductCard({ product }: ProductCardProps) {
     <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
       <Link href={`/products/${product.id}`} className="flex flex-col h-full">
         <CardHeader className="p-0 relative">
-          <div className="aspect-video relative">
+          <div className="aspect-square relative">
             <Image
               src={product.image}
               alt={product.name}
