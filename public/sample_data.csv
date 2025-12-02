@@ -1,0 +1,101 @@
+product_id,product_name,category,price,in_stock
+prod_001,Quantum Entangler,Gadgets,1999.99,true
+prod_002,Hyper-Drive Engine,Machinery,150000.00,false
+prod_003,Bio-Replicator,Appliances,750.50,true
+prod_004,Chrono-Displacer,Gadgets,5999.00,true
+prod_005,Anti-Gravity Boots,Apparel,250.00,true
+prod_006,Sentient AI Core,Software,9999.99,false
+prod_007,Plasma Cutter,Tools,349.95,true
+prod_008,Cryo-Stasis Pod,Appliances,12000.00,true
+prod_009,Neural Interface,Gadgets,899.00,false
+prod_010,Stealth Cloaking Device,Apparel,75000.00,true
+prod_011,Sonic Screwdriver,Tools,120.00,true
+prod_012,Personal Force Field,Gadgets,450.00,true
+prod_013,Fusion Reactor (Mini),Machinery,250000.00,false
+prod_014,Food Synthesizer,Appliances,499.99,true
+prod_015,Teleportation Pad,Gadgets,18000.00,true
+prod_016,Holographic Projector,Electronics,299.00,true
+prod_017,Laser Rifle,Tools,1200.00,false
+prod_018,Universal Translator,Gadgets,150.00,true
+prod_019,Exo-Skeleton Suit,Apparel,45000.00,true
+prod_020,Cybernetic Arm,Gadgets,3500.00,false
+prod_021,Jetpack,Apparel,15000.00,true
+prod_022,Smart Dust (1kg),Gadgets,500.00,true
+prod_023,Time Dilation Field Emitter,Machinery,95000.00,false
+prod_024,Self-Repairing Nanobots,Software,299.99,true
+prod_025,Warp Core Stabilizer,Machinery,80000.00,true
+prod_026,Robotic Butler,Appliances,25000.00,false
+prod_027,Graphene Armor,Apparel,1200.00,true
+prod_028,Subspace Communicator,Electronics,750.00,true
+prod_029,Matter Converter,Tools,5500.00,false
+prod_030,Electromagnetic Pulse Generator,Gadgets,1500.00,true
+prod_031,Ion Thruster,Machinery,35000.00,true
+prod_032,Automated Med-Bay,Appliances,120000.00,false
+prod_033,Gravity Plating (1 sq meter),Tools,1800.00,true
+prod_034,Augmented Reality Glasses,Electronics,650.00,true
+prod_035,Tractor Beam Emitter,Tools,9500.00,false
+prod_036,Psionic Amplifier,Gadgets,2200.00,true
+prod_037,Weather Control System,Machinery,500000.00,false
+prod_038,Smart Home Hub (AI),Appliances,399.00,true
+prod_039,Re-breather Mask,Apparel,80.00,true
+prod_040,Hacking/Decryption Module,Software,499.00,false
+prod_041,Portable Wormhole Generator,Gadgets,25000.00,true
+prod_042,Energy Shield,Tools,850.00,true
+prod_043,Data Crystal (1 Petabyte),Electronics,250.00,true
+prod_044,Bio-Scanner,Tools,180.00,false
+prod_045,Memory Wipe Device,Gadgets,99.99,true
+prod_046,Self-Lacing Shoes,Apparel,120.00,true
+prod_047,AI-Powered Drone,Gadgets,1500.00,false
+prod_048,Virtual Reality Gloves,Electronics,350.00,true
+prod_049,Asteroid Mining Laser,Machinery,750000.00,false
+prod_050,Sentient Plant,Gardening,50.00,true
+prod_051,Clone Growth Vat,Appliances,60000.00,true
+prod_052,Pocket Dimension,Gadgets,10000.00,false
+prod_053,Smart Rifle,Tools,2500.00,true
+prod_054,Anti-Psychic Helmet,Apparel,180.00,true
+prod_055,Zero-Point Energy Module,Machinery,300000.00,false
+prod_056,Automatic Chef,Appliances,1200.00,true
+prod_057,Nano-Forge,Tools,18000.00,true
+prod_058,Emotion Suppressor,Gadgets,75.00,false
+prod_059,Genetic Sequencer,Tools,4500.00,true
+prod_060,Smart Tattoo,Apparel,200.00,true
+prod_061,Personal Drone Companion,Gadgets,800.00,false
+prod_062,AI Language Tutor,Software,99.00,true
+prod_063,Force-Field Umbrella,Apparel,50.00,true
+prod_064,Autonomous Vehicle (Flying),Machinery,250000.00,false
+prod_065,Holographic Disguise Kit,Gadgets,1200.00,true
+prod_066,Programmable Matter (1kg),Tools,10000.00,true
+prod_067,Dream Recorder,Gadgets,1500.00,false
+prod_068,Instant Shelter Capsule,Gadgets,99.00,true
+prod_069,Psychic Paper,Gadgets,20.00,true
+prod_070,Sentient Sword,Tools,5000.00,false
+prod_071,Anti-Aging Serum,Medical,1000.00,true
+prod_072,Starship Blueprint,Software,50000.00,true
+prod_073,Personal Weather Drone,Gadgets,450.00,false
+prod_074,Body-Swapping Device,Gadgets,75000.00,true
+prod_075,Gravity Gloves,Apparel,300.00,true
+prod_076,Interdimensional Cable Box,Electronics,299.99,false
+prod_077,Memory Foam that Remembers,Furniture,150.00,true
+prod_078,A-Cat-That-Is-Also-A-Dog,Pets,500.00,true
+prod_079,Invisible Ink That's Actually Invisible,Stationery,10.00,false
+prod_080,A Box of Paradoxes,Puzzles,42.00,true
+prod_081,Shrink Ray,Gadgets,12000.00,true
+prod_082,Growth Ray,Gadgets,12000.00,false
+prod_083,Singularity Grenade,Weapons,99999.99,true
+prod_084,Mjolnir (Replica),Collectibles,250.00,true
+prod_085,Batmobile (1:18 Scale),Collectibles,150.00,false
+prod_086,Dehydrated Water (Just Add Water),Food,5.00,true
+prod_087,Self-Solving Rubik's Cube,Puzzles,50.00,true
+prod_088,Lightsaber (Training),Collectibles,300.00,false
+prod_089,Unobtanium (1g),Materials,1000000.00,true
+prod_090,Flux Capacitor,Gadgets,1210000.00,true
+prod_091,TARDIS (Key Only),Collectibles,5000.00,false
+prod_092,Portal Gun,Gadgets,75000.00,true
+prod_093,Glow-in-the-Dark-Dark,Novelty,15.00,true
+prod_094,Silent Alarm Clock,Gadgets,35.00,false
+prod_095,Edible "Not-Poisonous" Mushroom,Food,25.00,true
+prod_096,A Pair of Left-Handed Scissors (for right-handers),Tools,12.00,true
+prod_097,Schrödinger's Cat (box included),Pets,0.00,false
+prod_098,Pan-Galactic Gargle Blaster,Beverages,42.00,true
+prod_099,Babel Fish,Gadgets,199.00,true
+prod_100,The Ultimate Question of Life, the Universe, and Everything,Software,0.00,false
