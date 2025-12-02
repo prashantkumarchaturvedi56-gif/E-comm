@@ -2,9 +2,9 @@ import { MainLayout } from '@/components/layout/main-layout';
 import { products } from '@/lib/products';
 import type { Product } from '@/lib/types';
 import { PromoVideo } from '@/components/common/promo-video';
-import { TrendingItem } from '@/components/3d/trending-item';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { ProductCard } from '@/components/products/product-card';
 
 export default function Home() {
   const trendingProducts = products.slice(0, 4);
@@ -24,7 +24,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {trendingProducts.map((product: Product) => (
-              <TrendingItem key={product.id} product={product} />
+              <ProductCard key={product.id} product={product} />
             ))}
           </div>
         </section>
@@ -39,7 +39,7 @@ export default function Home() {
         </header>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {products.map((product: Product) => (
-            <TrendingItem key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </div>
