@@ -10,7 +10,7 @@ import { useCart } from '@/hooks/use-cart';
 import { useLanguage } from '@/hooks/use-language';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
-import { Banknote } from 'lucide-react';
+import { Banknote, ShieldCheck, CalendarClock, Globe } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
@@ -23,15 +23,15 @@ export function ProductCard({ product }: ProductCardProps) {
   const discountPercentage = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
 
   return (
-    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-      <Link href={`/products/${product.id}`} className="flex flex-col h-full">
+    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 group hover:shadow-lg hover:-translate-y-1">
+      <Link href={`/products/${product.id}`} className="flex flex-col h-full bg-card rounded-t-lg">
         <CardHeader className="p-0 relative">
           <div className="aspect-square relative">
             <Image
               src={product.image}
               alt={product.name}
               fill
-              className="object-cover"
+              className="object-cover rounded-t-lg"
               data-ai-hint={placeholder?.imageHint}
             />
           </div>
@@ -40,7 +40,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </Badge>
         </CardHeader>
         <CardContent className="p-4 flex-grow">
-          <CardTitle className="text-lg leading-tight mb-2">{product.name}</CardTitle>
+          <CardTitle className="text-lg leading-tight mb-2 group-hover:text-primary transition-colors">{product.name}</CardTitle>
           <p className="text-sm text-muted-foreground line-clamp-2">{product.description}</p>
         </CardContent>
         <CardFooter className="p-4 pt-0 flex-col items-start mt-auto">
@@ -56,7 +56,25 @@ export function ProductCard({ product }: ProductCardProps) {
            )}
         </CardFooter>
       </Link>
-      <div className="p-4 pt-0">
+      
+      <div className="absolute bottom-0 left-0 right-0 p-4 pt-0 bg-card/95 backdrop-blur-sm rounded-b-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none group-hover:pointer-events-auto">
+        <div className="mt-4 space-y-2 text-xs">
+          {product.warranty && <div className="flex items-center gap-2 text-muted-foreground">
+            <CalendarClock className="h-4 w-4 text-primary flex-shrink-0" />
+            <span>{product.warranty}</span>
+          </div>}
+          {product.guarantee && <div className="flex items-center gap-2 text-muted-foreground">
+            <ShieldCheck className="h-4 w-4 text-primary flex-shrink-0" />
+            <span>{product.guarantee}</span>
+          </div>}
+          {product.origin && <div className="flex items-center gap-2 text-muted-foreground">
+            <Globe className="h-4 w-4 text-primary flex-shrink-0" />
+            <span>{product.origin}</span>
+          </div>}
+        </div>
+      </div>
+      
+      <div className="p-4 pt-0 relative z-10">
         <Button
             className="w-full"
             onClick={(e) => {
