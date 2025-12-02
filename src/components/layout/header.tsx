@@ -142,63 +142,6 @@ export function Header() {
     </div>
   );
 
-  const desktopNav = (
-    <NavigationMenu>
-      <NavigationMenuList>
-        {navLinks.slice(0,1).map(link => (
-          <NavigationMenuItem key={link.href}>
-            <Link href={link.href} legacyBehavior passHref>
-              <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                {link.label}
-              </NavigationMenuLink>
-            </Link>
-          </NavigationMenuItem>
-        ))}
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>{t('navProducts')}</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
-              <li className="row-span-3">
-                <NavigationMenuLink asChild>
-                  <Link
-                    href="/products"
-                    className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
-                  >
-                    <Tv2 className="h-6 w-6" />
-                    <div className="mb-2 mt-4 text-lg font-medium">
-                      All Products
-                    </div>
-                    <p className="text-sm leading-tight text-muted-foreground">
-                      Browse our extensive collection of cutting-edge electronics.
-                    </p>
-                  </Link>
-                </NavigationMenuLink>
-              </li>
-              {categories.map((category) => (
-                 <ListItem
-                    key={category.name}
-                    href={category.href}
-                    title={category.name}
-                  >
-                    {category.count} items
-                 </ListItem>
-              ))}
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-        {navLinks.slice(2).map(link => (
-          <NavigationMenuItem key={link.href}>
-             <Link href={link.href} legacyBehavior passHref>
-              <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                {link.label}
-              </NavigationMenuLink>
-            </Link>
-          </NavigationMenuItem>
-        ))}
-      </NavigationMenuList>
-    </NavigationMenu>
-  );
-
   const mobileNav = (
     <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
       <SheetTrigger asChild>
@@ -293,7 +236,19 @@ export function Header() {
             <span className="font-bold text-lg">{t('appName')}</span>
           </Link>
 
-          {!isMobile && desktopNav}
+          {!isMobile && (
+            <nav className="hidden md:flex gap-4">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          )}
           
           <div className="flex flex-1 items-center justify-end gap-2 md:gap-4">
             <div className="hidden md:flex flex-1 justify-end">
