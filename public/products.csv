@@ -1,0 +1,101 @@
+ID,Name,Description,Price,Category,Image URL
+1,AeroGlide X1 Drone,"Capture stunning aerial footage with the AeroGlide X1. Features a 4K camera, 30-minute flight time, and advanced obstacle avoidance.",41999,Drones,https://images.unsplash.com/photo-1688332370949-3cc974978332
+2,ChronoPulse V2,"Stay connected and track your fitness with the ChronoPulse V2. A sleek design with a vibrant AMOLED display and long-lasting battery.",21999,Wearables,https://images.unsplash.com/photo-1619037961380-5ab533fc7129
+3,NexusVR Pro Headset,"Immerse yourself in virtual worlds with the NexusVR Pro. High-resolution displays and intuitive controllers for an unparalleled VR experience.",34999,Gaming,https://images.unsplash.com/photo-1657734240326-8f2ab858a2dd
+4,SoundSphere Air,"Experience pure, uninterrupted audio with SoundSphere Air. Active noise cancellation and a compact design for on-the-go listening.",15999,Audio,https://images.unsplash.com/photo-1590658268037-6bf12165a8df
+5,Odyssey Console Z,"The next generation of gaming is here. The Odyssey Console Z delivers lightning-fast load times, 8K graphics, and a revolutionary new controller.",49999,Gaming,https://images.unsplash.com/photo-1580234797602-22c37b2a6230
+6,AmpliFi Go Speaker,"Take the party with you. The AmpliFi Go delivers powerful sound in a rugged, waterproof package.",8999,Audio,https://images.unsplash.com/photo-1589256469067-ea99122bbdc4
+7,ZenithBook Pro 14,"Unleash your creativity with the ZenithBook Pro 14. A stunning OLED display and powerful internals in an ultra-thin chassis.",129999,Computers,https://images.unsplash.com/photo-1759668358492-927c1a1062b0
+8,StellarPhone Galaxy,"The universe in your pocket. A pro-grade camera system, intelligent battery, and our most vivid display ever.",99999,Smartphones,https://images.unsplash.com/photo-1675752520743-c449b6f9341a
+9,Lumina R7 Camera,"Professional full-frame mirrorless camera for enthusiasts and professionals. Unmatched image quality and speed.",219999,Cameras,https://images.unsplash.com/photo-1720958371916-03809cae5cc5
+10,OrionPad Air,"Light meets might. The OrionPad Air is an incredibly versatile tablet with a beautiful Liquid Retina display and the powerful M2 chip.",52999,Computers,https://images.unsplash.com/photo-1628591459313-a64214c5bfac
+11,AuraQuiet Pro Headphones,"World-class noise cancellation, high-fidelity audio, and a comfortable design for all-day wear.",29999,Audio,https://images.unsplash.com/photo-1545127398-14699f92334b
+12,EcoSmart Thermostat Gen 4,"Save energy without thinking about it. The EcoSmart Thermostat learns your schedule and programs itself.",11999,Smart Home,https://images.unsplash.com/photo-1619140099965-06d74aaf51fa
+13,Typist-X Mechanical Keyboard,"Elevate your typing experience. A customizable mechanical keyboard with RGB backlighting and hot-swappable switches.",14999,Accessories,https://picsum.photos/seed/keyboard/600/400
+14,ClarityCam 4K Pro,"Look your best on video calls with the ClarityCam 4K Pro. Crystal-clear video, AI-powered framing, and dual microphones.",17999,Accessories,https://picsum.photos/seed/webcam/600/400
+15,AeroConnect WiFi 6 Router,"Upgrade your home network to blazing-fast WiFi 6 speeds. Perfect for streaming, gaming, and a house full of smart devices.",19999,Networking,https://picsum.photos/seed/router/600/400
+16,CineBeam Mini Projector,"Your personal cinema, anywhere. A compact and portable projector with a built-in battery and smart TV capabilities.",25999,Home Entertainment,https://picsum.photos/seed/projector/600/400
+17,Product 17,Description for Product 17,1700,Category A,https://picsum.photos/seed/17/200/300
+18,Product 18,Description for Product 18,1800,Category B,https://picsum.photos/seed/18/200/300
+19,Product 19,Description for Product 19,1900,Category C,https://picsum.photos/seed/19/200/300
+20,Product 20,Description for Product 20,2000,Category A,https://picsum.photos/seed/20/200/300
+21,Product 21,Description for Product 21,2100,Category B,https://picsum.photos/seed/21/200/300
+22,Product 22,Description for Product 22,2200,Category C,https://picsum.photos/seed/22/200/300
+23,Product 23,Description for Product 23,2300,Category A,https://picsum.photos/seed/23/200/300
+24,Product 24,Description for Product 24,2400,Category B,https://picsum.photos/seed/24/200/300
+25,Product 25,Description for Product 25,2500,Category C,https://picsum.photos/seed/25/200/300
+26,Product 26,Description for Product 26,2600,Category A,https://picsum.photos/seed/26/200/300
+27,Product 27,Description for Product 27,2700,Category B,https://picsum.photos/seed/27/200/300
+28,Product 28,Description for Product 28,2800,Category C,https://picsum.photos/seed/28/200/300
+29,Product 29,Description for Product 29,2900,Category A,https://picsum.photos/seed/29/200/300
+30,Product 30,Description for Product 30,3000,Category B,https://picsum.photos/seed/30/200/300
+31,Product 31,Description for Product 31,3100,Category C,https://picsum.photos/seed/31/200/300
+32,Product 32,Description for Product 32,3200,Category A,https://picsum.photos/seed/32/200/300
+33,Product 33,Description for Product 33,3300,Category B,https://picsum.photos/seed/33/200/300
+34,Product 34,Description for Product 34,3400,Category C,https://picsum.photos/seed/34/200/300
+35,Product 35,Description for Product 35,3500,Category A,https://picsum.photos/seed/35/200/300
+36,Product 36,Description for Product 36,3600,Category B,https://picsum.photos/seed/36/200/300
+37,Product 37,Description for Product 37,3700,Category C,https://picsum.photos/seed/37/200/300
+38,Product 38,Description for Product 38,3800,Category A,https://picsum.photos/seed/38/200/300
+39,Product 39,Description for Product 39,3900,Category B,https://picsum.photos/seed/39/200/300
+40,Product 40,Description for Product 40,4000,Category C,https://picsum.photos/seed/40/200/300
+41,Product 41,Description for Product 41,4100,Category A,https://picsum.photos/seed/41/200/300
+42,Product 42,Description for Product 42,4200,Category B,https://picsum.photos/seed/42/200/300
+43,Product 43,Description for Product 43,4300,Category C,https://picsum.photos/seed/43/200/300
+44,Product 44,Description for Product 44,4400,Category A,https://picsum.photos/seed/44/200/300
+45,Product 45,Description for Product 45,4500,Category B,https://picsum.photos/seed/45/200/300
+46,Product 46,Description for Product 46,4600,Category C,https://picsum.photos/seed/46/200/300
+47,Product 47,Description for Product 47,4700,Category A,https://picsum.photos/seed/47/200/300
+48,Product 48,Description for Product 48,4800,Category B,https://picsum.photos/seed/48/200/300
+49,Product 49,Description for Product 49,4900,Category C,https://picsum.photos/seed/49/200/300
+50,Product 50,Description for Product 50,5000,Category A,https://picsum.photos/seed/50/200/300
+51,Product 51,Description for Product 51,5100,Category B,https://picsum.photos/seed/51/200/300
+52,Product 52,Description for Product 52,5200,Category C,https://picsum.photos/seed/52/200/300
+53,Product 53,Description for Product 53,5300,Category A,https://picsum.photos/seed/53/200/300
+54,Product 54,Description for Product 54,5400,Category B,https://picsum.photos/seed/54/200/300
+55,Product 55,Description for Product 55,5500,Category C,https://picsum.photos/seed/55/200/300
+56,Product 56,Description for Product 56,5600,Category A,https://picsum.photos/seed/56/200/300
+57,Product 57,Description for Product 57,5700,Category B,https://picsum.photos/seed/57/200/300
+58,Product 58,Description for Product 58,5800,Category C,https://picsum.photos/seed/58/200/300
+59,Product 59,Description for Product 59,5900,Category A,https://picsum.photos/seed/59/200/300
+60,Product 60,Description for Product 60,6000,Category B,https://picsum.photos/seed/60/200/300
+61,Product 61,Description for Product 61,6100,Category C,https://picsum.photos/seed/61/200/300
+62,Product 62,Description for Product 62,6200,Category A,https://picsum.photos/seed/62/200/300
+63,Product 63,Description for Product 63,6300,Category B,https://picsum.photos/seed/63/200/300
+64,Product 64,Description for Product 64,6400,Category C,https://picsum.photos/seed/64/200/300
+65,Product 65,Description for Product 65,6500,Category A,https://picsum.photos/seed/65/200/300
+66,Product 66,Description for Product 66,6600,Category B,https://picsum.photos/seed/66/200/300
+67,Product 67,Description for Product 67,6700,Category C,https://picsum.photos/seed/67/200/300
+68,Product 68,Description for Product 68,6800,Category A,https://picsum.photos/seed/68/200/300
+69,Product 69,Description for Product 69,6900,Category B,https://picsum.photos/seed/69/200/300
+70,Product 70,Description for Product 70,7000,Category C,https://picsum.photos/seed/70/200/300
+71,Product 71,Description for Product 71,7100,Category A,https://picsum.photos/seed/71/200/300
+72,Product 72,Description for Product 72,7200,Category B,https://picsum.photos/seed/72/200/300
+73,Product 73,Description for Product 73,7300,Category C,https://picsum.photos/seed/73/200/300
+74,Product 74,Description for Product 74,7400,Category A,https://picsum.photos/seed/74/200/300
+75,Product 75,Description for Product 75,7500,Category B,https://picsum.photos/seed/75/200/300
+76,Product 76,Description for Product 76,7600,Category C,https://picsum.photos/seed/76/200/300
+77,Product 77,Description for Product 77,7700,Category A,https://picsum.photos/seed/77/200/300
+78,Product 78,Description for Product 78,7800,Category B,https://picsum.photos/seed/78/200/300
+79,Product 79,Description for Product 79,7900,Category C,https://picsum.photos/seed/79/200/300
+80,Product 80,Description for Product 80,8000,Category A,https://picsum.photos/seed/80/200/300
+81,Product 81,Description for Product 81,8100,Category B,https://picsum.photos/seed/81/200/300
+82,Product 82,Description for Product 82,8200,Category C,https://picsum.photos/seed/82/200/300
+83,Product 83,Description for Product 83,8300,Category A,https://picsum.photos/seed/83/200/300
+84,Product 84,Description for Product 84,8400,Category B,https://picsum.photos/seed/84/200/300
+85,Product 85,Description for Product 85,8500,Category C,https://picsum.photos/seed/85/200/300
+86,Product 86,Description for Product 86,8600,Category A,https://picsum.photos/seed/86/200/300
+87,Product 87,Description for Product 87,8700,Category B,https://picsum.photos/seed/87/200/300
+88,Product 88,Description for Product 88,8800,Category C,https://picsum.photos/seed/88/200/300
+89,Product 89,Description for Product 89,8900,Category A,https://picsum.photos/seed/89/200/300
+90,Product 90,Description for Product 90,9000,Category B,https://picsum.photos/seed/90/200/300
+91,Product 91,Description for Product 91,9100,Category C,https://picsum.photos/seed/91/200/300
+92,Product 92,Description for Product 92,9200,Category A,https://picsum.photos/seed/92/200/300
+93,Product 93,Description for Product 93,9300,Category B,https://picsum.photos/seed/93/200/300
+94,Product 94,Description for Product 94,9400,Category C,https://picsum.photos/seed/94/200/300
+95,Product 95,Description for Product 95,9500,Category A,https://picsum.photos/seed/95/200/300
+96,Product 96,Description for Product 96,9600,Category B,https://picsum.photos/seed/96/200/300
+97,Product 97,Description for Product 97,9700,Category C,https://picsum.photos/seed/97/200/300
+98,Product 98,Description for Product 98,9800,Category A,https://picsum.photos/seed/98/200/300
+99,Product 99,Description for Product 99,9900,Category B,https://picsum.photos/seed/99/200/300
+100,Product 100,Description for Product 100,10000,Category C,https://picsum.photos/seed/100/200/300
