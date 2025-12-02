@@ -160,9 +160,9 @@ export function Header() {
             <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
               <li className="row-span-3">
                 <NavigationMenuLink asChild>
-                  <a
-                    className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
+                  <Link
                     href="/products"
+                    className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
                   >
                     <Tv2 className="h-6 w-6" />
                     <div className="mb-2 mt-4 text-lg font-medium">
@@ -171,7 +171,7 @@ export function Header() {
                     <p className="text-sm leading-tight text-muted-foreground">
                       Browse our extensive collection of cutting-edge electronics.
                     </p>
-                  </a>
+                  </Link>
                 </NavigationMenuLink>
               </li>
               {categories.map((category) => (
@@ -188,7 +188,7 @@ export function Header() {
         </NavigationMenuItem>
         {navLinks.slice(2).map(link => (
           <NavigationMenuItem key={link.href}>
-            <Link href={link.href} legacyBehavior passHref>
+             <Link href={link.href} legacyBehavior passHref>
               <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                 {link.label}
               </NavigationMenuLink>
@@ -336,7 +336,7 @@ const ListItem = React.forwardRef<
   return (
     <li>
       <NavigationMenuLink asChild>
-        <a
+        <Link
           ref={ref}
           className={cn(
             "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
@@ -348,7 +348,7 @@ const ListItem = React.forwardRef<
           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
             {children}
           </p>
-        </a>
+        </Link>
       </NavigationMenuLink>
     </li>
   )
